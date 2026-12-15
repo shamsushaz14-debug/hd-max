@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hd-max-android-v8';
+const CACHE_NAME = 'hd-max-android-v9';
 const APP_ASSETS = [
   './',
   './index.html',
