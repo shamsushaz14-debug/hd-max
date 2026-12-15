@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#3b5c26" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>HD MAX — WhatsApp Status Video Optimizer</title>
+  <title>HD MAX — WhatsApp Status Sweet-Spot Optimizer</title>
   <link rel="manifest" href="manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%233b5c26'/%3E%3Crect x='22' y='22' width='468' height='468' rx='94' fill='none' stroke='%23FFFFFF' stroke-opacity='0.22' stroke-width='8'/%3E%3Ctext x='256' y='252' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='154' fill='%23FFFFFF' letter-spacing='-4'%3EHD%3C/text%3E%3Crect x='126' y='282' width='260' height='68' rx='16' fill='%23FFFFFF'/%3E%3Ctext x='256' y='331' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='46' fill='%233b5c26' letter-spacing='6'%3EMAX%3C/text%3E%3C/svg%3E" />
 
@@ -126,7 +126,7 @@
 
     .brand-text span {
       font-size: 11px;
-      opacity: 0.9;
+      opacity: 0.92;
       display: block;
     }
 
@@ -450,26 +450,34 @@
     }
 
     .preset-info h3 {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.8px;
+      font-weight: 800;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
     .badge {
-      font-size: 10px;
+      font-size: 9.5px;
       background: #3b5c26;
       color: #ffffff;
       padding: 2px 6px;
       border-radius: 6px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .badge.subtle {
+      background: var(--primary-tint);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
     }
 
     .preset-info p {
       font-size: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     /* Segmented Controls */
@@ -571,7 +579,7 @@
 
     .estimate-bar .est-left strong {
       color: var(--text);
-      font-size: 14px;
+      font-size: 13.8px;
       display: block;
     }
 
@@ -580,6 +588,43 @@
       font-size: 11.5px;
       color: var(--primary);
       font-weight: 700;
+    }
+
+    /* HD Upload Tip Card in Ready Tab */
+    .hd-tip-card {
+      background: var(--primary-tint);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .hd-tip-card summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hd-tip-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .hd-tip-steps {
+      margin-top: 9px;
+      padding-left: 18px;
+      font-size: 12.2px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hd-tip-steps strong {
+      color: var(--primary);
     }
 
     /* Primary Button */
@@ -668,7 +713,6 @@
       transition: all 0.22s ease;
     }
 
-    /* Live 9:16 Auto-Crop Preview inside Trim Player */
     .trim-video-el.preview-crop-916 {
       width: auto;
       max-width: 100%;
@@ -736,7 +780,6 @@
       color: var(--primary);
     }
 
-    /* Visual Timeline Bar */
     .timeline-bar {
       position: relative;
       height: 14px;
@@ -969,8 +1012,12 @@
       backdrop-filter: blur(4px);
     }
 
+    .pill-top.hd {
+      background: rgba(59, 92, 38, 0.94);
+    }
+
     .pill-top.crop {
-      background: rgba(59, 92, 38, 0.92);
+      background: rgba(25, 45, 16, 0.88);
     }
 
     .pill-top.muted {
@@ -1246,7 +1293,7 @@
         </div>
         <div class="brand-text">
           <h1>HD MAX</h1>
-          <span>Android WhatsApp Status Optimizer</span>
+          <span>WhatsApp Sweet-Spot HD Engine</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1296,7 +1343,7 @@
         <div class="selected-bar hidden" id="selectedBar">
           <div class="selected-file-info">
             <strong id="selectedFileName">video.mp4</strong>
-            <span>Ready for WhatsApp compression shield</span>
+            <span>Ready for WhatsApp Sweet-Spot Optimization</span>
           </div>
           <button type="button" class="btn-plus-sm" id="changeVideoBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
@@ -1321,7 +1368,7 @@
             <span class="val" id="metaDur">—</span>
           </div>
           <div class="meta-pill">
-            <span class="label">Target Status Output</span>
+            <span class="label">Sweet-Spot Target</span>
             <span class="val" id="metaTarget">—</span>
           </div>
         </div>
@@ -1333,35 +1380,35 @@
         </div>
       </section>
 
-      <!-- Step 2: Encoding Preset -->
+      <!-- Step 2: Smart Sweet-Spot Presets -->
       <section class="card">
         <div class="section-title">
-          <span>2. WhatsApp Compression Shield</span>
-          <span>720p • 30fps • H.264</span>
+          <span>2. WhatsApp Sweet-Spot Mode</span>
+          <span>Anti 480p Crush</span>
         </div>
 
         <div class="preset-list" id="presetList">
-          <div class="preset-item active" data-preset="safe">
+          <div class="preset-item active" data-preset="hd1080">
             <div class="radio-dot"></div>
             <div class="preset-info">
-              <h3>WhatsApp Safe HD <span class="badge">BEST</span></h3>
-              <p>720p • 30fps CFR • 2.5 Mbps (Max 3.0M) • AAC 128k — Prevents WhatsApp re-crush.</p>
+              <h3>1080p HD Unlock <span class="badge">BEST HD</span></h3>
+              <p><strong>1080×1920 • 30fps CFR • 4.2 Mbps</strong> — Unlocks WhatsApp's HD pipeline (prevents 480×864 drop). Best with HD Upload or Self-Chat HD → Forward.</p>
             </div>
           </div>
 
-          <div class="preset-item" data-preset="action">
+          <div class="preset-item" data-preset="direct">
             <div class="radio-dot"></div>
             <div class="preset-info">
-              <h3>Action & Night Boost</h3>
-              <p>720p • 30fps CFR • 3.3 Mbps • Detail & contrast lock for bike rides, fast motion & low light.</p>
+              <h3>Direct Status Sweet Spot <span class="badge subtle">~5.6 MB / 30s</span></h3>
+              <p><strong>720×1280 • 30fps CFR • 1.48 Mbps</strong> — Matches WhatsApp's exact Standard limit (~5.5–5.9 MB) with pre-sharpening to reduce double-compression blur.</p>
             </div>
           </div>
 
-          <div class="preset-item" data-preset="hdr">
+          <div class="preset-item" data-preset="hdr1080">
             <div class="radio-dot"></div>
             <div class="preset-info">
-              <h3>HDR10 / Android Color Fix</h3>
-              <p>720p • 30fps CFR • 2.8 Mbps • BT.709 SDR tone & vibrance recovery for 10-bit HDR camera videos.</p>
+              <h3>1080p Action & HDR Color Lock</h3>
+              <p><strong>1080×1920 • 30fps CFR • 5.0 Mbps</strong> — BT.709 SDR tone recovery & edge lock for bike rides, fast motion, night clips & 10-bit Android HDR.</p>
             </div>
           </div>
         </div>
@@ -1387,7 +1434,7 @@
 
           <div class="crop-focus-box hidden" data-focuswrap="compress">
             <div class="field-label" style="margin-bottom:5px;">
-              <span>9:16 Crop Focus (720×1280)</span>
+              <span>9:16 Crop Focus</span>
               <span style="font-size:10.5px;">No stretch / No black bars</span>
             </div>
             <div class="seg-group three-col" data-focusgroup="compress">
@@ -1431,14 +1478,14 @@
             <strong id="estSizeText">Tap + above to select a video</strong>
           </div>
           <div class="est-right" id="estSpecText">
-            yuv420p • 48kHz<br/>AAC-LC 128kbps
+            1080×1920 • 30fps<br/>H.264 + AAC 128k
           </div>
         </div>
       </section>
 
       <!-- Action Button & Progress -->
       <button class="btn-primary" id="convertBtn" disabled>
-        <span>Optimize for WhatsApp Status</span>
+        <span>Optimize for WhatsApp HD Status</span>
       </button>
 
       <section class="card progress-wrap" id="progressCardCompress">
@@ -1454,7 +1501,7 @@
       <!-- FFmpeg Command Reference -->
       <section class="card">
         <details class="cmd-box">
-          <summary>View Active FFmpeg Encoding Parameters</summary>
+          <summary>View Active FFmpeg Sweet-Spot Parameters</summary>
           <pre class="ffmpeg-cmd" id="cmdPreview"></pre>
         </details>
       </section>
@@ -1464,7 +1511,6 @@
     <!-- ==================== TAB 2: TRIM 90s (AUTO 30 / 60 / 90s) ==================== -->
     <div id="panelTrim" class="tab-panel hidden">
 
-      <!-- No Video Selected Prompt in Trim Tab -->
       <section class="card" id="trimEmptyCard">
         <div class="section-title">
           <span>90s Status Trimmer</span>
@@ -1482,7 +1528,6 @@
         </div>
       </section>
 
-      <!-- Active Trimmer Workspace -->
       <div id="trimWorkspace" class="tab-panel hidden">
 
         <!-- Video Preview Stage -->
@@ -1521,15 +1566,9 @@
           </div>
 
           <div class="seg-group three-col" id="trimPresetGroup">
-            <button type="button" class="seg-btn" data-trimsec="30">
-              <span>30s</span>
-            </button>
-            <button type="button" class="seg-btn" data-trimsec="60">
-              <span>60s</span>
-            </button>
-            <button type="button" class="seg-btn" data-trimsec="90">
-              <span>90s</span>
-            </button>
+            <button type="button" class="seg-btn" data-trimsec="30"><span>30s</span></button>
+            <button type="button" class="seg-btn" data-trimsec="60"><span>60s</span></button>
+            <button type="button" class="seg-btn" data-trimsec="90"><span>90s</span></button>
           </div>
 
           <!-- Visual Timeline Highlight -->
@@ -1568,7 +1607,7 @@
           <div style="margin-top: 12px;">
             <div class="field-label">
               <span>Status Frame Ratio (Live Preview)</span>
-              <span style="color:var(--primary); font-size:11px;">720×1280</span>
+              <span style="color:var(--primary); font-size:11px;" id="trimTargetResTag">1080×1920</span>
             </div>
             <div class="seg-group two-col" data-cropgroup="trim">
               <button type="button" class="seg-btn active" data-crop="original">📐 Original</button>
@@ -1602,11 +1641,11 @@
             </div>
             <div class="trim-stat">
               <span>Est. Size</span>
-              <strong id="trimEstSizeStat">~9.6 MB</strong>
+              <strong id="trimEstSizeStat">~16.0 MB</strong>
             </div>
             <div class="trim-stat">
-              <span>Output Frame</span>
-              <strong id="trimPresetStat">Original</strong>
+              <span>Mode</span>
+              <strong id="trimPresetStat">1080p HD</strong>
             </div>
           </div>
         </section>
@@ -1642,6 +1681,19 @@
         </span>
         <button class="btn-clear-all hidden" id="clearAllBtn">Clear All</button>
       </div>
+
+      <!-- Smart HD Status Bypass Guide -->
+      <details class="hd-tip-card">
+        <summary>
+          <span>💡 480×864 ഒഴിവാക്കി True HD സ്റ്റാറ്റസ് ഇടാനുള്ള വഴി</span>
+          <span>▾</span>
+        </summary>
+        <ol class="hd-tip-steps">
+          <li>WhatsApp-ൽ <strong>Settings → Storage and data → Media upload quality → HD quality</strong> ഓൺ ആക്കുക.</li>
+          <li><strong>1080p HD Unlock</strong> വീഡിയോ നേരിട്ട് Status-ൽ അപ്‌ലോഡ് ചെയ്യുമ്പോൾ മുകളിൽ <strong>HD</strong> ബട്ടൺ കണ്ടാൽ അത് ഓൺ ആക്കുക.</li>
+          <li>Status-ൽ HD ബട്ടൺ കാണിക്കുന്നില്ലെങ്കിൽ: <strong>📲 Share Status</strong> വഴി സ്വന്തം നമ്പറിലേക്ക് (<strong>Message Yourself</strong>) <strong>HD</strong> ഓൺ ആക്കി അയക്കുക → തുടർന്ന് ആ വീഡിയോ <strong>Forward → My Status</strong> നൽകുക! (480p ആയി കുറയില്ല).</li>
+        </ol>
+      </details>
 
       <!-- Empty State -->
       <section class="card empty-state" id="emptyReadyState">
@@ -1749,36 +1801,48 @@
       } catch (_) {}
     })();
 
-    // ---------- State & Presets ----------
+    // ---------- Sweet-Spot Presets (Anti 480x864 Crush) ----------
     const TAB_ORDER = ['compress', 'trim', 'ready'];
 
     const PRESETS = {
-      safe: {
-        name: 'WhatsApp Safe HD',
-        shortName: 'Safe HD',
-        bitrateKbps: 2500,
-        maxrateKbps: 3000,
-        bufsizeKbps: 5000,
-        filterCss: 'contrast(1.03) saturate(1.04)',
-        vfExtra: ''
+      hd1080: {
+        name: '1080p HD Unlock',
+        shortName: '1080p HD',
+        tag: '1080p HD',
+        maxLongEdge: 1920,
+        cropW: 1080,
+        cropH: 1920,
+        bitrateKbps: 4200,
+        maxrateKbps: 4800,
+        bufsizeKbps: 8400,
+        filterCss: 'contrast(1.04) saturate(1.06)',
+        vfExtra: ',unsharp=3:3:0.45:3:3:0.0,eq=contrast=1.03:saturation=1.05'
       },
-      action: {
-        name: 'Action & Night Boost',
-        shortName: 'Action',
-        bitrateKbps: 3300,
-        maxrateKbps: 3500,
-        bufsizeKbps: 6500,
-        filterCss: 'contrast(1.07) saturate(1.08) brightness(1.02)',
-        vfExtra: ',unsharp=5:5:0.6:5:5:0.0,eq=contrast=1.05:saturation=1.06'
+      direct: {
+        name: 'Direct Status Sweet Spot',
+        shortName: 'Sweet 5.6M',
+        tag: '720p Safe',
+        maxLongEdge: 1280,
+        cropW: 720,
+        cropH: 1280,
+        bitrateKbps: 1480,
+        maxrateKbps: 1650,
+        bufsizeKbps: 3000,
+        filterCss: 'contrast(1.07) saturate(1.08)',
+        vfExtra: ',unsharp=5:5:0.65:5:5:0.0,eq=contrast=1.05:saturation=1.06'
       },
-      hdr: {
-        name: 'HDR10 / Android Color Fix',
-        shortName: 'HDR Fix',
-        bitrateKbps: 2800,
-        maxrateKbps: 3200,
-        bufsizeKbps: 5600,
-        filterCss: 'contrast(1.08) saturate(1.16) brightness(1.03)',
-        vfExtra: ',eq=contrast=1.06:saturation=1.14:brightness=0.02'
+      hdr1080: {
+        name: '1080p Action & HDR Lock',
+        shortName: '1080p HDR',
+        tag: '1080p HDR',
+        maxLongEdge: 1920,
+        cropW: 1080,
+        cropH: 1920,
+        bitrateKbps: 5000,
+        maxrateKbps: 5800,
+        bufsizeKbps: 10000,
+        filterCss: 'contrast(1.08) saturate(1.15) brightness(1.02)',
+        vfExtra: ',unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.06:saturation=1.14:brightness=0.02'
       }
     };
 
@@ -1790,9 +1854,9 @@
       height: 0,
       duration: 0,
       origSizeBytes: 0,
-      preset: 'safe',
-      cropMode: 'original', // 'original' | 'crop916'
-      cropFocus: 'center',  // 'left' | 'center' | 'right'
+      preset: 'hd1080',
+      cropMode: 'original',
+      cropFocus: 'center',
       muteAudio: false,
       splitSec: 0,
       engine: 'webcodecs',
@@ -1884,7 +1948,6 @@
         box.classList.toggle('hidden', state.cropMode !== 'crop916');
       });
 
-      // Hide suggestion banner once enabled
       if (state.cropMode === 'crop916') {
         landscapeHint.classList.add('hidden');
       } else if (state.width > state.height) {
@@ -1907,14 +1970,15 @@
     document.querySelectorAll('[data-cropgroup] .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setCropMode(btn.dataset.crop);
-        showToast(state.cropMode === 'crop916' ? '9:16 Full-Screen (720×1280) enabled' : 'Original video ratio restored');
+        const p = PRESETS[state.preset];
+        showToast(state.cropMode === 'crop916'
+          ? `9:16 Full-Screen (${p.cropW}×${p.cropH}) enabled`
+          : 'Original video ratio restored');
       });
     });
 
     document.querySelectorAll('[data-focusgroup] .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setCropFocus(btn.dataset.focus);
-      });
+      btn.addEventListener('click', () => setCropFocus(btn.dataset.focus));
     });
 
     document.getElementById('quickCrop916Btn').addEventListener('click', () => {
@@ -1939,9 +2003,7 @@
     }
 
     document.querySelectorAll('[data-mutegroup] .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setMuteState(btn.dataset.mute === 'true');
-      });
+      btn.addEventListener('click', () => setMuteState(btn.dataset.mute === 'true'));
     });
 
     trimQuickMuteBtn.addEventListener('click', () => {
@@ -2123,24 +2185,30 @@
       }
     });
 
-    // ---------- Helpers & Crop Math ----------
+    // ---------- Resolution & Crop Math (1080p HD Unlock + 720p Direct) ----------
     function even(n) {
       const r = Math.round(n);
       return r % 2 === 0 ? r : r - 1;
     }
 
     function getTargetDimensions(srcW, srcH) {
+      const p = PRESETS[state.preset];
       if (state.cropMode === 'crop916') {
-        return { w: 720, h: 1280 };
+        return { w: p.cropW, h: p.cropH };
       }
-      if (!srcW || !srcH) return { w: 720, h: 1280 };
+      if (!srcW || !srcH) {
+        return { w: p.cropW, h: p.cropH };
+      }
+      // Lock long edge to 1920 (for 1080p HD Unlock) or 1280 (for 720p Direct)
+      // Keeps 9:16 at exact 1080x1920 and 20:9 safely inside H.264 Level 4.1 limits
+      const maxLong = p.maxLongEdge;
       if (srcH >= srcW) {
-        const w = 720;
-        const h = even((srcH / srcW) * 720);
+        const h = maxLong;
+        const w = even((srcW / srcH) * maxLong);
         return { w, h };
       } else {
-        const h = 720;
-        const w = even((srcW / srcH) * 720);
+        const w = maxLong;
+        const h = even((srcH / srcW) * maxLong);
         return { w, h };
       }
     }
@@ -2150,17 +2218,15 @@
         return { sx: 0, sy: 0, sw: srcW, sh: srcH };
       }
       const srcRatio = srcW / srcH;
-      const dstRatio = dstW / dstH; // 9/16 = 0.5625
+      const dstRatio = dstW / dstH;
       const focusFactor = state.cropFocus === 'left' ? 0 : (state.cropFocus === 'right' ? 1 : 0.5);
 
       if (srcRatio > dstRatio) {
-        // Wider than 9:16 (e.g., 16:9 landscape or 4:3) -> crop horizontally
         const sw = srcH * dstRatio;
         const sh = srcH;
         const sx = (srcW - sw) * focusFactor;
         return { sx, sy: 0, sw, sh };
       } else {
-        // Taller than 9:16 (e.g., 20:9 phone screen) -> crop vertically center
         const sw = srcW;
         const sh = srcW / dstRatio;
         const sy = (srcH - sh) * 0.5;
@@ -2192,8 +2258,8 @@
       if (state.cropMode === 'crop916') {
         const xExpr = state.cropFocus === 'left'
           ? '0'
-          : (state.cropFocus === 'right' ? '(iw-720)' : '(iw-720)/2');
-        vfChain = `scale=720:1280:force_original_aspect_ratio=increase:flags=lanczos,crop=720:1280:${xExpr}:(ih-1280)/2${p.vfExtra}`;
+          : (state.cropFocus === 'right' ? `(iw-${w})` : `(iw-${w})/2`);
+        vfChain = `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h}:${xExpr}:(ih-${h})/2${p.vfExtra}`;
       } else {
         vfChain = `scale=${w}:${h}:flags=lanczos${p.vfExtra}`;
       }
@@ -2202,6 +2268,8 @@
         '-vf', vfChain,
         '-c:v', 'libx264',
         '-preset', 'veryfast',
+        '-profile:v', 'high',
+        '-level', '4.1',
         '-b:v', `${p.bitrateKbps}k`,
         '-maxrate', `${p.maxrateKbps}k`,
         '-bufsize', `${p.bufsizeKbps}k`,
@@ -2247,16 +2315,19 @@
       const ratioLabel = state.cropMode === 'crop916' ? '9:16 Crop' : '30fps';
       document.getElementById('estSpecText').innerHTML = state.muteAudio
         ? `${w}×${h} • ${ratioLabel}<br/>Muted (No Audio)`
-        : `${w}×${h} • ${ratioLabel}<br/>AAC-LC 128kbps`;
+        : `${w}×${h} • ${ratioLabel}<br/>H.264 + AAC 128k`;
+
+      const trimResEl = document.getElementById('trimTargetResTag');
+      if (trimResEl) trimResEl.textContent = `${p.cropW}×${p.cropH}`;
 
       if (!state.file || !state.duration) {
         document.getElementById('estSizeText').textContent = 'Tap + above to select a video';
         return;
       }
 
-      const cropShort = state.cropMode === 'crop916' ? '9:16 Crop' : '30fps';
+      const cropShort = state.cropMode === 'crop916' ? '9:16' : p.tag;
       document.getElementById('metaTarget').textContent = state.muteAudio
-        ? `${w}×${h} • ${cropShort} • Mute`
+        ? `${w}×${h} • Mute`
         : `${w}×${h} • ${cropShort}`;
 
       const effDur = state.splitSec > 0 ? Math.min(state.duration, state.splitSec) : state.duration;
@@ -2265,7 +2336,8 @@
       const estMB = ((p.bitrateKbps + audioKbps) * effDur) / 8 / 1024;
       const partLabel = parts > 1 ? ` × ${parts} parts` : '';
 
-      document.getElementById('estSizeText').textContent = `~${estMB.toFixed(1)} MB${partLabel} (${(p.bitrateKbps / 1000).toFixed(1)} Mbps)`;
+      document.getElementById('estSizeText').textContent =
+        `~${estMB.toFixed(1)} MB${partLabel} (${(p.bitrateKbps / 1000).toFixed(2)} Mbps)`;
 
       updateTrimUI();
     }
@@ -2276,13 +2348,9 @@
       const origMB = state.origSizeBytes / (1024 * 1024);
 
       let tier = 90;
-      if (dur <= 30) {
-        tier = 30;
-      } else if (dur <= 60) {
-        tier = 60;
-      } else {
-        tier = 90;
-      }
+      if (dur <= 30) tier = 30;
+      else if (dur <= 60) tier = 60;
+      else tier = 90;
 
       state.trimAutoTier = tier;
       state.trimSelectedTier = tier;
@@ -2342,9 +2410,9 @@
 
       document.getElementById('trimDurStat').textContent = `${clipLen.toFixed(1)}s`;
       document.getElementById('trimEstSizeStat').textContent = `~${estMB.toFixed(1)} MB`;
-
-      const frameTxt = state.cropMode === 'crop916' ? '9:16 Crop' : 'Original';
-      document.getElementById('trimPresetStat').textContent = state.muteAudio ? `${frameTxt} • Mute` : frameTxt;
+      document.getElementById('trimPresetStat').textContent = state.muteAudio
+        ? `${p.shortName} • Mute`
+        : p.shortName;
 
       document.querySelectorAll('#trimPresetGroup .seg-btn').forEach(btn => {
         const sec = Number(btn.dataset.trimsec);
@@ -2362,9 +2430,7 @@
       } else {
         state.trimEnd = maxEnd;
       }
-      if (trimVideoPreview.readyState >= 1) {
-        trimVideoPreview.currentTime = state.trimStart;
-      }
+      if (trimVideoPreview.readyState >= 1) trimVideoPreview.currentTime = state.trimStart;
       updateTrimUI();
     }
 
@@ -2372,12 +2438,8 @@
       if (!state.duration) return;
       let s = Math.max(0, Math.min(state.duration - 1, val));
       state.trimStart = s;
-      if (state.trimEnd <= s + 1) {
-        state.trimEnd = Math.min(state.duration, s + 1);
-      }
-      if (state.trimEnd - s > 90) {
-        state.trimEnd = Math.min(state.duration, s + 90);
-      }
+      if (state.trimEnd <= s + 1) state.trimEnd = Math.min(state.duration, s + 1);
+      if (state.trimEnd - s > 90) state.trimEnd = Math.min(state.duration, s + 90);
       updateActiveTierFromLength();
       if (trimVideoPreview.readyState >= 1) trimVideoPreview.currentTime = state.trimStart;
       updateTrimUI();
@@ -2387,12 +2449,8 @@
       if (!state.duration) return;
       let e = Math.max(1, Math.min(state.duration, val));
       state.trimEnd = e;
-      if (state.trimStart >= e - 1) {
-        state.trimStart = Math.max(0, e - 1);
-      }
-      if (e - state.trimStart > 90) {
-        state.trimStart = Math.max(0, e - 90);
-      }
+      if (state.trimStart >= e - 1) state.trimStart = Math.max(0, e - 1);
+      if (e - state.trimStart > 90) state.trimStart = Math.max(0, e - 90);
       updateActiveTierFromLength();
       if (trimVideoPreview.readyState >= 1) trimVideoPreview.currentTime = state.trimEnd;
       updateTrimUI();
@@ -2406,9 +2464,7 @@
     }
 
     document.querySelectorAll('#trimPresetGroup .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyTrimTier(Number(btn.dataset.trimsec));
-      });
+      btn.addEventListener('click', () => applyTrimTier(Number(btn.dataset.trimsec)));
     });
 
     trimStartSlider.addEventListener('input', (e) => setTrimStart(parseFloat(e.target.value)));
@@ -2468,7 +2524,6 @@
         document.getElementById('metaSize').textContent = `${origMB.toFixed(1)} MB (~${origMbps.toFixed(1)} Mbps)`;
         document.getElementById('metaDur').textContent = `${formatDuration(state.duration)} (${Math.round(state.duration)}s)`;
 
-        // Show 9:16 Auto-Crop suggestion when a landscape video is loaded
         if (isLandscape && state.cropMode !== 'crop916') {
           landscapeHint.classList.remove('hidden');
         } else {
@@ -2481,9 +2536,8 @@
         updateEstimates();
 
         showToast(isLandscape
-          ? `Landscape video loaded! Tap "9:16 Full-Screen" to auto-crop.`
-          : `Loaded! Trim auto-set to ${state.trimAutoTier}s`
-        );
+          ? 'Landscape video loaded! Tap "Auto-Crop 9:16" for full-screen.'
+          : `Loaded! Ready for 1080p HD Unlock (${state.trimAutoTier}s auto-trim)`);
       };
     });
 
@@ -2529,20 +2583,49 @@
       return list;
     }
 
-    // ---------- Engine 1: Android Hardware WebCodecs + MP4-Muxer ----------
-    function seekVideo(video, timeSec) {
+    // ---------- Engine 1: Android Hardware WebCodecs (With Black First Frame Fix) ----------
+    function seekVideoExact(video, timeSec, forceDecodeWait = false) {
       return new Promise((resolve) => {
-        if (Math.abs(video.currentTime - timeSec) < 0.002) {
+        const finish = () => {
+          if (video.readyState >= 2) {
+            if (forceDecodeWait) {
+              requestAnimationFrame(() => requestAnimationFrame(resolve));
+            } else {
+              resolve();
+            }
+          } else {
+            const onCanPlay = () => {
+              video.removeEventListener('canplay', onCanPlay);
+              requestAnimationFrame(resolve);
+            };
+            video.addEventListener('canplay', onCanPlay);
+          }
+        };
+
+        if (!forceDecodeWait && Math.abs(video.currentTime - timeSec) < 0.002 && video.readyState >= 2) {
           resolve();
           return;
         }
+
         const onSeeked = () => {
           video.removeEventListener('seeked', onSeeked);
-          resolve();
+          finish();
         };
         video.addEventListener('seeked', onSeeked);
         video.currentTime = timeSec;
       });
+    }
+
+    async function warmUpVideoDecoder(video, firstTimeSec) {
+      // Forces Android Chrome hardware decoder to paint a real frame before frame 0 capture
+      const safeStart = Math.min(Math.max(0.05, firstTimeSec), Math.max(0.05, state.duration - 0.05));
+      try {
+        video.currentTime = safeStart;
+        await video.play();
+        await new Promise(r => setTimeout(r, 70));
+        video.pause();
+      } catch (_) {}
+      await seekVideoExact(video, safeStart, true);
     }
 
     async function decodeSourceAudio() {
@@ -2561,7 +2644,15 @@
     }
 
     async function getSupportedVideoConfig(w, h, bitrateBps, fps) {
-      const candidates = ['avc1.4d0028', 'avc1.420028', 'avc1.4d001f'];
+      // High/Main Level 4.2 -> 4.1 -> 4.0 -> 5.0 for full 1080x1920 Android MediaCodec support
+      const candidates = [
+        'avc1.64002a',
+        'avc1.4d002a',
+        'avc1.640029',
+        'avc1.4d0028',
+        'avc1.420028',
+        'avc1.4d0032'
+      ];
       for (const codec of candidates) {
         const cfg = {
           codec,
@@ -2578,7 +2669,7 @@
         } catch (_) {}
       }
       return {
-        codec: 'avc1.4d0028',
+        codec: 'avc1.4d002a',
         width: w,
         height: h,
         bitrate: bitrateBps,
@@ -2597,7 +2688,7 @@
       const fps = 30;
       const frameDurationUs = Math.round(1_000_000 / fps);
 
-      setProgress(4, state.muteAudio ? 'Preparing muted Android hardware encoder...' : 'Preparing audio & Android hardware encoder...');
+      setProgress(4, state.muteAudio ? 'Preparing muted 1080p hardware encoder...' : 'Preparing audio & Android hardware encoder...');
       const audioBuffer = state.muteAudio ? null : await decodeSourceAudio();
       const encoderConfig = await getSupportedVideoConfig(w, h, preset.bitrateKbps * 1000, fps);
 
@@ -2605,7 +2696,11 @@
       video.src = state.videoUrl;
       video.muted = true;
       video.playsInline = true;
+      video.preload = 'auto';
       await new Promise(r => { video.onloadeddata = r; });
+
+      // Fix black first frame bug before capturing
+      await warmUpVideoDecoder(video, segments[0].start);
 
       const canvas = document.createElement('canvas');
       canvas.width = w;
@@ -2660,8 +2755,14 @@
 
         for (let f = 0; f < totalFrames; f++) {
           if (encodeError) throw encodeError;
-          const t = Math.min(state.duration - 0.01, seg.start + f / fps);
-          await seekVideo(video, t);
+          // Shift frame 0 slightly to 0.05s when starting at 0 so thumbnail is never black
+          const rawT = seg.start + f / fps;
+          const t = Math.min(
+            state.duration - 0.02,
+            (f === 0 && seg.start < 0.05) ? Math.min(0.05, state.duration * 0.5) : rawT
+          );
+
+          await seekVideoExact(video, t, f === 0);
 
           ctx.filter = preset.filterCss;
           ctx.drawImage(
@@ -2684,8 +2785,8 @@
 
           if (f % 5 === 0) {
             const overallPct = ((sIdx + (f / totalFrames) * 0.9) / segments.length) * 100;
-            const labelPrefix = state.cropMode === 'crop916' ? 'Cropping 9:16 & Encoding' : 'Encoding';
-            setProgress(overallPct, `${labelPrefix} Part ${seg.index}/${segments.length} (${Math.round((f / totalFrames) * 100)}%)...`);
+            const modeTag = state.cropMode === 'crop916' ? '9:16 Crop + ' : '';
+            setProgress(overallPct, `${modeTag}${preset.shortName} Part ${seg.index}/${segments.length} (${Math.round((f / totalFrames) * 100)}%)...`);
           }
         }
 
@@ -2838,17 +2939,19 @@
             ? ` (Part ${r.index}/${r.totalParts})`
             : (trimTagText ? ` (${trimTagText})` : '');
 
+          const modeSuffix = state.preset === 'direct' ? '_720Safe' : '_1080HD';
           const cropSuffix = state.cropMode === 'crop916' ? '_9x16' : '';
           const muteSuffix = state.muteAudio ? '_Mute' : '';
           const suffix = r.totalParts > 1
-            ? `_Part${r.index}${cropSuffix}${muteSuffix}`
-            : (trimTagText ? `_Trim${cropSuffix}${muteSuffix}` : `${cropSuffix}${muteSuffix}`);
+            ? `_Part${r.index}${modeSuffix}${cropSuffix}${muteSuffix}`
+            : (trimTagText ? `_Trim${modeSuffix}${cropSuffix}${muteSuffix}` : `${modeSuffix}${cropSuffix}${muteSuffix}`);
 
           await saveVideoRecord({
             id: `${now}_${r.index}`,
             title: `${baseName}${partLabel}`,
             fileName: `HDMAX_${baseName}${suffix}.mp4`,
             presetName: presetObj.name,
+            presetTag: presetObj.tag,
             engineLabel,
             crop916: state.cropMode === 'crop916',
             cropInfo: cropInfoText,
@@ -2868,7 +2971,7 @@
         setProgress(100, 'Completed! Opening Ready tab...');
         await refreshReadyTab();
         switchTab('ready');
-        showToast('Video ready! Tap Save Video or Share Status.');
+        showToast('Ready! Share to WhatsApp with HD enabled.');
       } catch (err) {
         console.error(err);
         alert(`Encoding error: ${err.message || err}`);
@@ -2879,9 +2982,7 @@
       }
     }
 
-    convertBtn.addEventListener('click', () => {
-      runEncodingJob(getSegments(), null);
-    });
+    convertBtn.addEventListener('click', () => runEncodingJob(getSegments(), null));
 
     trimOptimizeBtn.addEventListener('click', () => {
       if (!state.file) return;
@@ -2914,7 +3015,7 @@
           if (err.name !== 'AbortError') showToast('Share cancelled');
         }
       } else {
-        showToast('Tap "Save Video" and upload from WhatsApp Status');
+        showToast('Tap "Save Video" and upload from WhatsApp');
       }
     }
 
@@ -2928,8 +3029,9 @@
       let sizeComparison = `${compMB} MB`;
       if (item.origSizeBytes && item.origSizeBytes > 0) {
         const origMB = (item.origSizeBytes / (1024 * 1024)).toFixed(2);
-        const savedPct = Math.max(0, Math.round((1 - item.blob.size / item.origSizeBytes) * 100));
-        sizeComparison = `${origMB} MB → ${compMB} MB (${savedPct}% smaller)`;
+        const savedPct = Math.round((1 - item.blob.size / item.origSizeBytes) * 100);
+        const pctText = savedPct >= 0 ? `${savedPct}% smaller` : `${Math.abs(savedPct)}% larger`;
+        sizeComparison = `${origMB} MB → ${compMB} MB (${pctText})`;
       }
 
       const resComparison = (item.origW && item.origH)
@@ -2946,12 +3048,12 @@
         { k: 'Resolution', v: resComparison },
         { k: 'Frame Ratio', v: item.cropInfo || 'Original Ratio' },
         { k: 'Frame Rate', v: '30 fps (Constant CFR)' },
-        { k: 'Total Bitrate', v: `${compMbps} Mbps (WhatsApp Safe)` },
+        { k: 'Total Bitrate', v: `${compMbps} Mbps` },
         { k: 'Video Codec', v: 'H.264 / AVC (MP4 faststart)' },
         { k: 'Pixel & Color', v: 'yuv420p (4:2:0) • BT.709 SDR' },
         { k: 'Audio Format', v: audioDetail },
         { k: 'Duration', v: `${formatDuration(item.duration)} (${item.duration.toFixed(1)}s)` },
-        { k: 'Shield Preset', v: `${item.presetName} (${item.engineLabel || 'Optimized'})` }
+        { k: 'Sweet-Spot Mode', v: `${item.presetName} (${item.engineLabel || 'Optimized'})` }
       ];
 
       if (item.trimInfo) {
@@ -3013,7 +3115,8 @@
         const timeStr = new Date(item.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         const topBadges = [
-          item.crop916 ? `<span class="pill-top crop">📱 9:16 Full</span>` : '',
+          item.presetTag ? `<span class="pill-top hd">${item.presetTag}</span>` : '',
+          item.crop916 ? `<span class="pill-top crop">📱 9:16</span>` : '',
           item.muted ? `<span class="pill-top muted">🔇 Muted</span>` : ''
         ].filter(Boolean).join('');
 
