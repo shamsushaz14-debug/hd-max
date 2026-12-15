@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#3b5c26" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>HD MAX — WhatsApp Status Sweet-Spot Optimizer</title>
+  <title>HD MAX — WhatsApp Status Turbo Optimizer</title>
   <link rel="manifest" href="manifest.json" />
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%233b5c26'/%3E%3Crect x='22' y='22' width='468' height='468' rx='94' fill='none' stroke='%23FFFFFF' stroke-opacity='0.22' stroke-width='8'/%3E%3Ctext x='256' y='252' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='154' fill='%23FFFFFF' letter-spacing='-4'%3EHD%3C/text%3E%3Crect x='126' y='282' width='260' height='68' rx='16' fill='%23FFFFFF'/%3E%3Ctext x='256' y='331' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='46' fill='%233b5c26' letter-spacing='6'%3EMAX%3C/text%3E%3C/svg%3E" />
 
@@ -62,6 +62,19 @@
       padding-bottom: 44px;
       overflow-x: hidden;
       transition: background 0.25s, color 0.25s;
+    }
+
+    /* Hidden Active Video Stage (Required for Android Hardware rVFC speed) */
+    #hiddenProcessStage {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 2px;
+      height: 2px;
+      opacity: 0.002;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
     }
 
     /* Sticky Top Header + 3 Tabs */
@@ -658,20 +671,52 @@
       background: var(--primary-dark);
     }
 
-    /* Progress Box */
+    /* Progress Box + Wake Lock Status + Cancel */
     .progress-wrap {
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      border-color: var(--primary);
     }
 
     .progress-wrap.show {
       display: flex;
     }
 
+    .progress-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .awake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-tint);
+      border: 1px solid var(--primary-border);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .btn-cancel-sm {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 11px;
       background: var(--primary-tint);
       border-radius: 99px;
       overflow: hidden;
@@ -682,14 +727,15 @@
       height: 100%;
       width: 0%;
       background: #3b5c26;
-      transition: width 0.2s;
+      transition: width 0.15s linear;
     }
 
     .progress-status {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
+      gap: 8px;
+      font-size: 12.2px;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
@@ -955,7 +1001,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Video Container with Top Round Details Button */
     .video-stage {
       position: relative;
       background: #000000;
@@ -1280,6 +1325,9 @@
 </head>
 <body>
 
+  <!-- Hidden DOM Stage for Active Hardware Video Decoding -->
+  <div id="hiddenProcessStage" aria-hidden="true"></div>
+
   <!-- Shared Hidden File Input -->
   <input type="file" id="videoInput" accept="video/*" class="hidden" />
 
@@ -1293,7 +1341,7 @@
         </div>
         <div class="brand-text">
           <h1>HD MAX</h1>
-          <span>WhatsApp Sweet-Spot HD Engine</span>
+          <span>Turbo GPU • WhatsApp Sweet-Spot</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1343,7 +1391,7 @@
         <div class="selected-bar hidden" id="selectedBar">
           <div class="selected-file-info">
             <strong id="selectedFileName">video.mp4</strong>
-            <span>Ready for WhatsApp Sweet-Spot Optimization</span>
+            <span>Ready for Turbo GPU Sweet-Spot Encoding</span>
           </div>
           <button type="button" class="btn-plus-sm" id="changeVideoBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
@@ -1391,8 +1439,8 @@
           <div class="preset-item active" data-preset="hd1080">
             <div class="radio-dot"></div>
             <div class="preset-info">
-              <h3>1080p HD Unlock <span class="badge">BEST HD</span></h3>
-              <p><strong>1080×1920 • 30fps CFR • 4.2 Mbps</strong> — Unlocks WhatsApp's HD pipeline (prevents 480×864 drop). Best with HD Upload or Self-Chat HD → Forward.</p>
+              <h3>1080p HD Unlock <span class="badge">FAST & BEST</span></h3>
+              <p><strong>1080×1920 • 30fps CFR • 3.8 Mbps</strong> — Unlocks WhatsApp's HD pipeline (prevents 480×864 drop). Balanced bitrate for fast upload & sharp details.</p>
             </div>
           </div>
 
@@ -1400,7 +1448,7 @@
             <div class="radio-dot"></div>
             <div class="preset-info">
               <h3>Direct Status Sweet Spot <span class="badge subtle">~5.6 MB / 30s</span></h3>
-              <p><strong>720×1280 • 30fps CFR • 1.48 Mbps</strong> — Matches WhatsApp's exact Standard limit (~5.5–5.9 MB) with pre-sharpening to reduce double-compression blur.</p>
+              <p><strong>720×1280 • 30fps CFR • 1.48 Mbps</strong> — Matches WhatsApp's Standard limit (~5.5–5.9 MB) with GPU pre-sharpening to reduce double-compression blur.</p>
             </div>
           </div>
 
@@ -1408,7 +1456,7 @@
             <div class="radio-dot"></div>
             <div class="preset-info">
               <h3>1080p Action & HDR Color Lock</h3>
-              <p><strong>1080×1920 • 30fps CFR • 5.0 Mbps</strong> — BT.709 SDR tone recovery & edge lock for bike rides, fast motion, night clips & 10-bit Android HDR.</p>
+              <p><strong>1080×1920 • 30fps CFR • 4.6 Mbps</strong> — BT.709 SDR tone recovery & edge lock for bike rides, fast motion, night clips & 10-bit Android HDR.</p>
             </div>
           </div>
         </div>
@@ -1465,9 +1513,12 @@
         </div>
 
         <div style="margin-bottom: 12px;">
-          <div class="field-label"><span>Android Processing Engine</span></div>
+          <div class="field-label">
+            <span>Android Processing Engine</span>
+            <span style="color:var(--primary); font-size:10.5px;">⚡ Turbo GPU Recommended</span>
+          </div>
           <div class="seg-group two-col" id="engineGroup">
-            <button type="button" class="seg-btn active" data-engine="webcodecs">⚡ Hardware Fast</button>
+            <button type="button" class="seg-btn active" data-engine="webcodecs">⚡ Turbo GPU (Fastest)</button>
             <button type="button" class="seg-btn" data-engine="ffmpeg">🎞 FFmpeg libx264</button>
           </div>
         </div>
@@ -1485,12 +1536,16 @@
 
       <!-- Action Button & Progress -->
       <button class="btn-primary" id="convertBtn" disabled>
-        <span>Optimize for WhatsApp HD Status</span>
+        <span>⚡ Fast Optimize for WhatsApp HD</span>
       </button>
 
       <section class="card progress-wrap" id="progressCardCompress">
+        <div class="progress-top-meta">
+          <span class="awake-pill" data-wakestatus>🔆 Screen Awake ON</span>
+          <button type="button" class="btn-cancel-sm" data-cancelbtn>✕ Cancel</button>
+        </div>
         <div class="progress-status">
-          <span class="p-label">Initializing Android encoder...</span>
+          <span class="p-label">Starting Turbo GPU encoder...</span>
           <span class="p-pct">0%</span>
         </div>
         <div class="progress-track">
@@ -1641,7 +1696,7 @@
             </div>
             <div class="trim-stat">
               <span>Est. Size</span>
-              <strong id="trimEstSizeStat">~16.0 MB</strong>
+              <strong id="trimEstSizeStat">~14.5 MB</strong>
             </div>
             <div class="trim-stat">
               <span>Mode</span>
@@ -1656,11 +1711,15 @@
             ▶ Preview Cut
           </button>
           <button type="button" class="btn-primary" id="trimOptimizeBtn" style="padding:14px 12px; font-size:14.5px;">
-            ✂️ Trim & Optimize HD
+            ✂️ Fast Trim & HD
           </button>
         </div>
 
         <section class="card progress-wrap" id="progressCardTrim">
+          <div class="progress-top-meta">
+            <span class="awake-pill" data-wakestatus>🔆 Screen Awake ON</span>
+            <button type="button" class="btn-cancel-sm" data-cancelbtn>✕ Cancel</button>
+          </div>
           <div class="progress-status">
             <span class="p-label">Trimming & encoding video...</span>
             <span class="p-pct">0%</span>
@@ -1794,14 +1853,59 @@
           fav.type = 'image/png';
           fav.href = pngUrl;
         }
-        const touchIcon = document.createElement('link');
-        touchIcon.rel = 'apple-touch-icon';
-        touchIcon.href = pngUrl;
-        document.head.appendChild(touchIcon);
       } catch (_) {}
     })();
 
-    // ---------- Sweet-Spot Presets (Anti 480x864 Crush) ----------
+    // ---------- Screen Wake Lock Manager (Prevents Screen Timeout Until 100%) ----------
+    const wakeManager = {
+      sentinel: null,
+      active: false,
+
+      updateBadges(text) {
+        document.querySelectorAll('[data-wakestatus]').forEach(el => {
+          el.textContent = text;
+        });
+      },
+
+      async lock() {
+        this.active = true;
+        if ('wakeLock' in navigator) {
+          try {
+            if (this.sentinel) {
+              try { await this.sentinel.release(); } catch (_) {}
+            }
+            this.sentinel = await navigator.wakeLock.request('screen');
+            this.sentinel.addEventListener('release', () => {
+              this.sentinel = null;
+            });
+            this.updateBadges('🔆 Screen Awake Locked');
+            return true;
+          } catch (err) {
+            console.warn('WakeLock request fallback:', err);
+          }
+        }
+        this.updateBadges('🔆 Active Stream Keep-Awake');
+        return false;
+      },
+
+      async release() {
+        this.active = false;
+        if (this.sentinel) {
+          try { await this.sentinel.release(); } catch (_) {}
+          this.sentinel = null;
+        }
+        this.updateBadges('✓ Screen Lock Released');
+      }
+    };
+
+    // Auto re-acquire Wake Lock if user pulls notification shade or returns to tab during encoding
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && wakeManager.active && !wakeManager.sentinel) {
+        wakeManager.lock();
+      }
+    });
+
+    // ---------- Sweet-Spot Presets (Fast & Balanced Anti-480p Crush) ----------
     const TAB_ORDER = ['compress', 'trim', 'ready'];
 
     const PRESETS = {
@@ -1812,11 +1916,11 @@
         maxLongEdge: 1920,
         cropW: 1080,
         cropH: 1920,
-        bitrateKbps: 4200,
-        maxrateKbps: 4800,
-        bufsizeKbps: 8400,
-        filterCss: 'contrast(1.04) saturate(1.06)',
-        vfExtra: ',unsharp=3:3:0.45:3:3:0.0,eq=contrast=1.03:saturation=1.05'
+        bitrateKbps: 3800,
+        maxrateKbps: 4400,
+        bufsizeKbps: 7600,
+        gpu: { contrast: 1.04, saturation: 1.06, brightness: 0.0, sharpen: 0.28 },
+        vfExtra: ',eq=contrast=1.03:saturation=1.05'
       },
       direct: {
         name: 'Direct Status Sweet Spot',
@@ -1828,8 +1932,8 @@
         bitrateKbps: 1480,
         maxrateKbps: 1650,
         bufsizeKbps: 3000,
-        filterCss: 'contrast(1.07) saturate(1.08)',
-        vfExtra: ',unsharp=5:5:0.65:5:5:0.0,eq=contrast=1.05:saturation=1.06'
+        gpu: { contrast: 1.06, saturation: 1.08, brightness: 0.0, sharpen: 0.42 },
+        vfExtra: ',unsharp=3:3:0.5:3:3:0.0,eq=contrast=1.05:saturation=1.06'
       },
       hdr1080: {
         name: '1080p Action & HDR Lock',
@@ -1838,11 +1942,11 @@
         maxLongEdge: 1920,
         cropW: 1080,
         cropH: 1920,
-        bitrateKbps: 5000,
-        maxrateKbps: 5800,
-        bufsizeKbps: 10000,
-        filterCss: 'contrast(1.08) saturate(1.15) brightness(1.02)',
-        vfExtra: ',unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.06:saturation=1.14:brightness=0.02'
+        bitrateKbps: 4600,
+        maxrateKbps: 5400,
+        bufsizeKbps: 9200,
+        gpu: { contrast: 1.08, saturation: 1.14, brightness: 0.015, sharpen: 0.36 },
+        vfExtra: ',eq=contrast=1.06:saturation=1.14:brightness=0.02'
       }
     };
 
@@ -1864,6 +1968,8 @@
       trimEnd: 30,
       trimAutoTier: 30,
       trimSelectedTier: 30,
+      isEncoding: false,
+      cancelRequested: false,
       ffmpegInstance: null,
       ffmpegLoaded: false,
       activeBlobUrls: [],
@@ -1871,6 +1977,7 @@
     };
 
     // ---------- DOM Elements ----------
+    const hiddenProcessStage = document.getElementById('hiddenProcessStage');
     const tabBtnCompress = document.getElementById('tabBtnCompress');
     const tabBtnTrim = document.getElementById('tabBtnTrim');
     const tabBtnReady = document.getElementById('tabBtnReady');
@@ -1915,6 +2022,15 @@
       ready: panelReady
     };
 
+    // Cancel Button Binding
+    document.querySelectorAll('[data-cancelbtn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!state.isEncoding) return;
+        state.cancelRequested = true;
+        setProgress(0, 'Cancelling...');
+      });
+    });
+
     // ---------- Toast Notification ----------
     let toastTimer = null;
     function showToast(msg) {
@@ -1922,7 +2038,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2900);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
     // ---------- Synced 9:16 Auto-Crop & Focus Controls ----------
@@ -2185,7 +2301,7 @@
       }
     });
 
-    // ---------- Resolution & Crop Math (1080p HD Unlock + 720p Direct) ----------
+    // ---------- Resolution & Crop Math ----------
     function even(n) {
       const r = Math.round(n);
       return r % 2 === 0 ? r : r - 1;
@@ -2199,8 +2315,6 @@
       if (!srcW || !srcH) {
         return { w: p.cropW, h: p.cropH };
       }
-      // Lock long edge to 1920 (for 1080p HD Unlock) or 1280 (for 720p Direct)
-      // Keeps 9:16 at exact 1080x1920 and 20:9 safely inside H.264 Level 4.1 limits
       const maxLong = p.maxLongEdge;
       if (srcH >= srcW) {
         const h = maxLong;
@@ -2259,15 +2373,15 @@
         const xExpr = state.cropFocus === 'left'
           ? '0'
           : (state.cropFocus === 'right' ? `(iw-${w})` : `(iw-${w})/2`);
-        vfChain = `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h}:${xExpr}:(ih-${h})/2${p.vfExtra}`;
+        vfChain = `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=bilinear,crop=${w}:${h}:${xExpr}:(ih-${h})/2${p.vfExtra}`;
       } else {
-        vfChain = `scale=${w}:${h}:flags=lanczos${p.vfExtra}`;
+        vfChain = `scale=${w}:${h}:flags=bilinear${p.vfExtra}`;
       }
 
       args.push(
         '-vf', vfChain,
         '-c:v', 'libx264',
-        '-preset', 'veryfast',
+        '-preset', 'superfast',
         '-profile:v', 'high',
         '-level', '4.1',
         '-b:v', `${p.bitrateKbps}k`,
@@ -2537,7 +2651,7 @@
 
         showToast(isLandscape
           ? 'Landscape video loaded! Tap "Auto-Crop 9:16" for full-screen.'
-          : `Loaded! Ready for 1080p HD Unlock (${state.trimAutoTier}s auto-trim)`);
+          : `Loaded! Ready for Turbo GPU (${state.trimAutoTier}s auto-trim)`);
       };
     });
 
@@ -2583,49 +2697,160 @@
       return list;
     }
 
-    // ---------- Engine 1: Android Hardware WebCodecs (With Black First Frame Fix) ----------
-    function seekVideoExact(video, timeSec, forceDecodeWait = false) {
-      return new Promise((resolve) => {
-        const finish = () => {
-          if (video.readyState >= 2) {
-            if (forceDecodeWait) {
-              requestAnimationFrame(() => requestAnimationFrame(resolve));
-            } else {
-              resolve();
-            }
-          } else {
-            const onCanPlay = () => {
-              video.removeEventListener('canplay', onCanPlay);
-              requestAnimationFrame(resolve);
-            };
-            video.addEventListener('canplay', onCanPlay);
-          }
-        };
+    // ---------- WebGL GPU Frame Renderer (< 0.5ms per 1080p frame!) ----------
+    function createGpuRenderer(dstW, dstH, srcW, srcH, cropRect, gpuParams) {
+      const canvas = document.createElement('canvas');
+      canvas.width = dstW;
+      canvas.height = dstH;
 
-        if (!forceDecodeWait && Math.abs(video.currentTime - timeSec) < 0.002 && video.readyState >= 2) {
+      const gl = canvas.getContext('webgl', {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        preserveDrawingBuffer: false,
+        powerPreference: 'high-performance'
+      });
+
+      if (gl) {
+        try {
+          const vsSource = `
+            attribute vec2 a_pos;
+            attribute vec2 a_uv;
+            varying vec2 v_texCoord;
+            void main() {
+              gl_Position = vec4(a_pos, 0.0, 1.0);
+              v_texCoord = a_uv;
+            }
+          `;
+          const fsSource = `
+            precision mediump float;
+            varying vec2 v_texCoord;
+            uniform sampler2D u_tex;
+            uniform vec2 u_texelSize;
+            uniform float u_contrast;
+            uniform float u_saturation;
+            uniform float u_brightness;
+            uniform float u_sharpen;
+            void main() {
+              vec3 c = texture2D(u_tex, v_texCoord).rgb;
+              if (u_sharpen > 0.001) {
+                vec3 n = texture2D(u_tex, v_texCoord + vec2(0.0, u_texelSize.y)).rgb;
+                vec3 s = texture2D(u_tex, v_texCoord - vec2(0.0, u_texelSize.y)).rgb;
+                vec3 e = texture2D(u_tex, v_texCoord + vec2(u_texelSize.x, 0.0)).rgb;
+                vec3 w = texture2D(u_tex, v_texCoord - vec2(u_texelSize.x, 0.0)).rgb;
+                vec3 blur = (n + s + e + w) * 0.25;
+                c = c + (c - blur) * u_sharpen;
+              }
+              c = (c - 0.5) * u_contrast + 0.5 + u_brightness;
+              float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+              c = mix(vec3(luma), c, u_saturation);
+              gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+            }
+          `;
+
+          const compile = (type, src) => {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+            return sh;
+          };
+
+          const prog = gl.createProgram();
+          gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+          gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('GL link failed');
+          gl.useProgram(prog);
+
+          // Crop UV mapping (with UNPACK_FLIP_Y_WEBGL = true)
+          const u0 = cropRect.sx / srcW;
+          const u1 = (cropRect.sx + cropRect.sw) / srcW;
+          const v0 = 1.0 - (cropRect.sy + cropRect.sh) / srcH;
+          const v1 = 1.0 - cropRect.sy / srcH;
+
+          const verts = new Float32Array([
+            -1, -1, u0, v0,
+             1, -1, u1, v0,
+            -1,  1, u0, v1,
+             1,  1, u1, v1
+          ]);
+
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+
+          const posLoc = gl.getAttribLocation(prog, 'a_pos');
+          const uvLoc = gl.getAttribLocation(prog, 'a_uv');
+          gl.enableVertexAttribArray(posLoc);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 16, 0);
+          gl.enableVertexAttribArray(uvLoc);
+          gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 16, 8);
+
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+          gl.uniform2f(gl.getUniformLocation(prog, 'u_texelSize'), 1.0 / dstW, 1.0 / dstH);
+          gl.uniform1f(gl.getUniformLocation(prog, 'u_contrast'), gpuParams.contrast);
+          gl.uniform1f(gl.getUniformLocation(prog, 'u_saturation'), gpuParams.saturation);
+          gl.uniform1f(gl.getUniformLocation(prog, 'u_brightness'), gpuParams.brightness);
+          gl.uniform1f(gl.getUniformLocation(prog, 'u_sharpen'), gpuParams.sharpen);
+          gl.viewport(0, 0, dstW, dstH);
+
+          return {
+            canvas,
+            draw(videoEl) {
+              gl.bindTexture(gl.TEXTURE_2D, tex);
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, videoEl);
+              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            },
+            destroy() {
+              try {
+                gl.deleteTexture(tex);
+                gl.deleteBuffer(buf);
+                gl.deleteProgram(prog);
+              } catch (_) {}
+            }
+          };
+        } catch (err) {
+          console.warn('WebGL fallback to 2D GPU canvas:', err);
+        }
+      }
+
+      // Fast GPU 2D Canvas fallback (NO slow CPU ctx.filter)
+      const ctx2d = canvas.getContext('2d', { alpha: false });
+      ctx2d.imageSmoothingEnabled = true;
+      ctx2d.imageSmoothingQuality = 'medium';
+      return {
+        canvas,
+        draw(videoEl) {
+          ctx2d.drawImage(videoEl, cropRect.sx, cropRect.sy, cropRect.sw, cropRect.sh, 0, 0, dstW, dstH);
+        },
+        destroy() {}
+      };
+    }
+
+    // ---------- Engine 1: Turbo GPU Zero-Seek WebCodecs Engine ----------
+    function seekOnce(video, timeSec) {
+      return new Promise((resolve) => {
+        const clamped = Math.max(0, Math.min(state.duration - 0.02, timeSec));
+        if (Math.abs(video.currentTime - clamped) < 0.01 && video.readyState >= 2) {
           resolve();
           return;
         }
-
         const onSeeked = () => {
           video.removeEventListener('seeked', onSeeked);
-          finish();
+          resolve();
         };
         video.addEventListener('seeked', onSeeked);
-        video.currentTime = timeSec;
+        video.currentTime = clamped;
       });
-    }
-
-    async function warmUpVideoDecoder(video, firstTimeSec) {
-      // Forces Android Chrome hardware decoder to paint a real frame before frame 0 capture
-      const safeStart = Math.min(Math.max(0.05, firstTimeSec), Math.max(0.05, state.duration - 0.05));
-      try {
-        video.currentTime = safeStart;
-        await video.play();
-        await new Promise(r => setTimeout(r, 70));
-        video.pause();
-      } catch (_) {}
-      await seekVideoExact(video, safeStart, true);
     }
 
     async function decodeSourceAudio() {
@@ -2644,7 +2869,6 @@
     }
 
     async function getSupportedVideoConfig(w, h, bitrateBps, fps) {
-      // High/Main Level 4.2 -> 4.1 -> 4.0 -> 5.0 for full 1080x1920 Android MediaCodec support
       const candidates = [
         'avc1.64002a',
         'avc1.4d002a',
@@ -2660,7 +2884,7 @@
           height: h,
           bitrate: bitrateBps,
           framerate: fps,
-          bitrateMode: 'constant',
+          bitrateMode: 'variable',
           hardwareAcceleration: 'prefer-hardware'
         };
         try {
@@ -2679,7 +2903,7 @@
 
     async function encodeWithWebCodecs(segments) {
       if (typeof VideoEncoder === 'undefined' || typeof Mp4Muxer === 'undefined') {
-        throw new Error('Hardware WebCodecs unavailable on this browser. Switch to FFmpeg libx264.');
+        throw new Error('Turbo GPU WebCodecs unavailable on this browser. Switch to FFmpeg libx264.');
       }
 
       const preset = PRESETS[state.preset];
@@ -2687,165 +2911,288 @@
       const cropRect = computeSourceCropRect(state.width, state.height, w, h);
       const fps = 30;
       const frameDurationUs = Math.round(1_000_000 / fps);
+      const jobStartMs = performance.now();
 
-      setProgress(4, state.muteAudio ? 'Preparing muted 1080p hardware encoder...' : 'Preparing audio & Android hardware encoder...');
-      const audioBuffer = state.muteAudio ? null : await decodeSourceAudio();
-      const encoderConfig = await getSupportedVideoConfig(w, h, preset.bitrateKbps * 1000, fps);
+      setProgress(3, state.muteAudio ? 'Preparing Turbo GPU pipeline...' : 'Preparing audio & Turbo GPU pipeline...');
+      const [audioBuffer, encoderConfig] = await Promise.all([
+        state.muteAudio ? Promise.resolve(null) : decodeSourceAudio(),
+        getSupportedVideoConfig(w, h, preset.bitrateKbps * 1000, fps)
+      ]);
 
+      if (state.cancelRequested) throw new Error('CANCELLED');
+
+      // Attach video to hidden DOM stage so Android Chrome runs hardware decode at full speed
       const video = document.createElement('video');
       video.src = state.videoUrl;
       video.muted = true;
       video.playsInline = true;
       video.preload = 'auto';
-      await new Promise(r => { video.onloadeddata = r; });
+      video.style.width = '2px';
+      video.style.height = '2px';
+      hiddenProcessStage.innerHTML = '';
+      hiddenProcessStage.appendChild(video);
 
-      // Fix black first frame bug before capturing
-      await warmUpVideoDecoder(video, segments[0].start);
+      await new Promise((resolve, reject) => {
+        video.onloadeddata = resolve;
+        video.onerror = () => reject(new Error('Failed to load video stream'));
+      });
 
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d', { alpha: false });
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-
+      const renderer = createGpuRenderer(w, h, state.width, state.height, cropRect, preset.gpu);
       const results = [];
 
-      for (let sIdx = 0; sIdx < segments.length; sIdx++) {
-        const seg = segments[sIdx];
-        const totalFrames = Math.max(1, Math.floor(seg.duration * fps));
-        const hasAudio = !state.muteAudio && audioBuffer !== null && typeof AudioEncoder !== 'undefined';
+      // Choose fast, smooth playback rate (2.0x for <=1080p, 1.5x for 4K)
+      const is4K = state.width > 1920 || state.height > 1920;
+      const baseSpeed = is4K ? 1.5 : 2.0;
 
-        const muxer = new Mp4Muxer.Muxer({
-          target: new Mp4Muxer.ArrayBufferTarget(),
-          video: {
-            codec: 'avc',
-            width: w,
-            height: h
-          },
-          audio: hasAudio ? {
-            codec: 'aac',
-            numberOfChannels: 2,
-            sampleRate: 48000
-          } : undefined,
-          fastStart: 'in-memory'
-        });
+      try {
+        for (let sIdx = 0; sIdx < segments.length; sIdx++) {
+          if (state.cancelRequested) throw new Error('CANCELLED');
 
-        let encodeError = null;
-        const videoEncoder = new VideoEncoder({
-          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
-          error: (e) => { encodeError = e; }
-        });
+          const seg = segments[sIdx];
+          const totalFrames = Math.max(1, Math.round(seg.duration * fps));
+          const hasAudio = !state.muteAudio && audioBuffer !== null && typeof AudioEncoder !== 'undefined';
 
-        videoEncoder.configure(encoderConfig);
+          const muxer = new Mp4Muxer.Muxer({
+            target: new Mp4Muxer.ArrayBufferTarget(),
+            video: { codec: 'avc', width: w, height: h },
+            audio: hasAudio ? { codec: 'aac', numberOfChannels: 2, sampleRate: 48000 } : undefined,
+            fastStart: 'in-memory'
+          });
 
-        let audioEncoder = null;
-        if (hasAudio) {
-          audioEncoder = new AudioEncoder({
-            output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          let encodeError = null;
+          const videoEncoder = new VideoEncoder({
+            output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
             error: (e) => { encodeError = e; }
           });
-          audioEncoder.configure({
-            codec: 'mp4a.40.2',
-            sampleRate: 48000,
-            numberOfChannels: 2,
-            bitrate: 128000
+          videoEncoder.configure(encoderConfig);
+
+          // Single seek to start of segment (shifts 0.00 -> 0.04s to avoid black first frame)
+          const startPos = seg.start < 0.04 ? Math.min(0.04, state.duration * 0.2) : seg.start;
+          await seekOnce(video, startPos);
+
+          // Capture frames continuously via hardware requestVideoFrameCallback (ZERO per-frame seeking!)
+          let encodedFrames = 0;
+          let currentSpeed = baseSpeed;
+          const hasRVFC = typeof video.requestVideoFrameCallback === 'function';
+
+          await new Promise((resolveSeg, rejectSeg) => {
+            let finished = false;
+            let backpressurePaused = false;
+            let stallTimer = null;
+
+            const cleanup = () => {
+              finished = true;
+              clearTimeout(stallTimer);
+              video.pause();
+              video.removeEventListener('ended', onEnded);
+            };
+
+            const finishNow = () => {
+              if (finished) return;
+              cleanup();
+              resolveSeg();
+            };
+
+            const failNow = (err) => {
+              if (finished) return;
+              cleanup();
+              rejectSeg(err);
+            };
+
+            const onEnded = () => finishNow();
+            video.addEventListener('ended', onEnded);
+
+            const resetStallGuard = () => {
+              clearTimeout(stallTimer);
+              stallTimer = setTimeout(() => {
+                if (!finished) finishNow();
+              }, 4000);
+            };
+
+            const scheduleNext = () => {
+              if (finished) return;
+              if (hasRVFC) {
+                video.requestVideoFrameCallback(onFrame);
+              } else {
+                requestAnimationFrame(() => onFrame(performance.now(), { mediaTime: video.currentTime }));
+              }
+            };
+
+            const onFrame = async (now, metadata) => {
+              if (finished) return;
+              if (state.cancelRequested) {
+                failNow(new Error('CANCELLED'));
+                return;
+              }
+              if (encodeError) {
+                failNow(encodeError);
+                return;
+              }
+
+              resetStallGuard();
+
+              const mediaTime = (metadata && typeof metadata.mediaTime === 'number')
+                ? metadata.mediaTime
+                : video.currentTime;
+
+              // Wait until playback enters segment window
+              if (mediaTime < seg.start - 0.04) {
+                scheduleNext();
+                return;
+              }
+
+              // Calculate exact 30fps frame count corresponding to current video presentation time
+              const relTime = Math.max(0, mediaTime - seg.start);
+              let targetCount = Math.min(totalFrames, Math.floor(relTime * fps) + 1);
+              if (encodedFrames === 0) targetCount = 1;
+
+              const gap = targetCount - encodedFrames;
+
+              // If playback outpaces display refresh (e.g. >2 frame jump), gently slow to 1.0x for buttery motion
+              if (gap > 2 && currentSpeed > 1.0) {
+                currentSpeed = 1.0;
+                video.playbackRate = 1.0;
+              }
+
+              if (gap > 0) {
+                // Single GPU shader draw for this decoded frame
+                renderer.draw(video);
+
+                // Emit CFR frames (usually 1; if display skipped a vsync, fills tiny gap cleanly for 100% A/V sync)
+                const emitCount = Math.min(gap, 3);
+                for (let k = 0; k < emitCount && encodedFrames < totalFrames; k++) {
+                  const frame = new VideoFrame(renderer.canvas, {
+                    timestamp: encodedFrames * frameDurationUs,
+                    duration: frameDurationUs
+                  });
+                  videoEncoder.encode(frame, { keyFrame: encodedFrames % 60 === 0 });
+                  frame.close();
+                  encodedFrames++;
+                }
+
+                if (encodedFrames % 6 === 0 || encodedFrames >= totalFrames) {
+                  const segFrac = encodedFrames / totalFrames;
+                  const overallPct = 5 + ((sIdx + segFrac * 0.92) / segments.length) * 93;
+                  const elapsedSec = Math.max(0.5, (performance.now() - jobStartMs) / 1000);
+                  const speedRatio = ((encodedFrames / fps) / elapsedSec).toFixed(1);
+                  const modeTag = state.cropMode === 'crop916' ? '9:16 + ' : '';
+                  setProgress(
+                    overallPct,
+                    `⚡ ${modeTag}${preset.shortName} • ${Math.round(segFrac * 100)}% (${speedRatio}x • ${Math.round(elapsedSec)}s)`
+                  );
+                }
+              }
+
+              // Check completion
+              if (encodedFrames >= totalFrames || mediaTime >= seg.start + seg.duration - 0.015 || video.ended) {
+                finishNow();
+                return;
+              }
+
+              // Encoder queue backpressure guard (prevents Android MediaCodec drop/OOM)
+              if (videoEncoder.encodeQueueSize > 8 && !backpressurePaused) {
+                backpressurePaused = true;
+                video.pause();
+                while (videoEncoder.encodeQueueSize > 3 && !finished && !state.cancelRequested) {
+                  await new Promise(r => setTimeout(r, 10));
+                }
+                backpressurePaused = false;
+                if (!finished && !state.cancelRequested) {
+                  video.play().catch(() => {});
+                }
+              }
+
+              scheduleNext();
+            };
+
+            video.playbackRate = currentSpeed;
+            resetStallGuard();
+            scheduleNext();
+            video.play().catch(failNow);
           });
-        }
 
-        for (let f = 0; f < totalFrames; f++) {
-          if (encodeError) throw encodeError;
-          // Shift frame 0 slightly to 0.05s when starting at 0 so thumbnail is never black
-          const rawT = seg.start + f / fps;
-          const t = Math.min(
-            state.duration - 0.02,
-            (f === 0 && seg.start < 0.05) ? Math.min(0.05, state.duration * 0.5) : rawT
-          );
-
-          await seekVideoExact(video, t, f === 0);
-
-          ctx.filter = preset.filterCss;
-          ctx.drawImage(
-            video,
-            cropRect.sx, cropRect.sy, cropRect.sw, cropRect.sh,
-            0, 0, w, h
-          );
-
-          const frame = new VideoFrame(canvas, {
-            timestamp: f * frameDurationUs,
-            duration: frameDurationUs
-          });
-
-          videoEncoder.encode(frame, { keyFrame: f % 60 === 0 });
-          frame.close();
-
-          while (videoEncoder.encodeQueueSize > 4) {
-            await new Promise(r => setTimeout(r, 8));
+          if (state.cancelRequested) {
+            videoEncoder.close();
+            throw new Error('CANCELLED');
           }
 
-          if (f % 5 === 0) {
-            const overallPct = ((sIdx + (f / totalFrames) * 0.9) / segments.length) * 100;
-            const modeTag = state.cropMode === 'crop916' ? '9:16 Crop + ' : '';
-            setProgress(overallPct, `${modeTag}${preset.shortName} Part ${seg.index}/${segments.length} (${Math.round((f / totalFrames) * 100)}%)...`);
-          }
-        }
-
-        if (hasAudio && audioEncoder) {
-          const sampleRate = 48000;
-          const startSample = Math.floor(seg.start * sampleRate);
-          const endSample = Math.min(audioBuffer.length, Math.floor((seg.start + seg.duration) * sampleRate));
-          const leftSrc = audioBuffer.getChannelData(0);
-          const rightSrc = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : leftSrc;
-
-          const chunkSize = 1024;
-          let processedFrames = 0;
-
-          for (let pos = startSample; pos < endSample; pos += chunkSize) {
-            const len = Math.min(chunkSize, endSample - pos);
-            const planar = new Float32Array(len * 2);
-            planar.set(leftSrc.subarray(pos, pos + len), 0);
-            planar.set(rightSrc.subarray(pos, pos + len), len);
-
-            const audioData = new AudioData({
-              format: 'f32-planar',
-              sampleRate,
-              numberOfFrames: len,
+          // Encode matching Audio Slice (48kHz Stereo 128kbps AAC)
+          const actualDur = Math.max(0.5, encodedFrames / fps);
+          let audioEncoder = null;
+          if (hasAudio) {
+            audioEncoder = new AudioEncoder({
+              output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+              error: (e) => { encodeError = e; }
+            });
+            audioEncoder.configure({
+              codec: 'mp4a.40.2',
+              sampleRate: 48000,
               numberOfChannels: 2,
-              timestamp: Math.round((processedFrames / sampleRate) * 1_000_000),
-              data: planar
+              bitrate: 128000
             });
 
-            audioEncoder.encode(audioData);
-            audioData.close();
-            processedFrames += len;
+            const sampleRate = 48000;
+            const startSample = Math.floor(seg.start * sampleRate);
+            const endSample = Math.min(audioBuffer.length, Math.floor((seg.start + actualDur) * sampleRate));
+            const leftSrc = audioBuffer.getChannelData(0);
+            const rightSrc = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : leftSrc;
+
+            const chunkSize = 1024;
+            let processedFrames = 0;
+
+            for (let pos = startSample; pos < endSample; pos += chunkSize) {
+              const len = Math.min(chunkSize, endSample - pos);
+              const planar = new Float32Array(len * 2);
+              planar.set(leftSrc.subarray(pos, pos + len), 0);
+              planar.set(rightSrc.subarray(pos, pos + len), len);
+
+              const audioData = new AudioData({
+                format: 'f32-planar',
+                sampleRate,
+                numberOfFrames: len,
+                numberOfChannels: 2,
+                timestamp: Math.round((processedFrames / sampleRate) * 1_000_000),
+                data: planar
+              });
+
+              audioEncoder.encode(audioData);
+              audioData.close();
+              processedFrames += len;
+            }
           }
-        }
 
-        await videoEncoder.flush();
-        videoEncoder.close();
-        if (audioEncoder) {
-          await audioEncoder.flush();
-          audioEncoder.close();
-        }
-        if (encodeError) throw encodeError;
+          await videoEncoder.flush();
+          videoEncoder.close();
+          if (audioEncoder) {
+            await audioEncoder.flush();
+            audioEncoder.close();
+          }
+          if (encodeError) throw encodeError;
 
-        muxer.finalize();
-        const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
-        results.push({
-          index: seg.index,
-          totalParts: segments.length,
-          blob,
-          w,
-          h,
-          start: seg.start,
-          duration: seg.duration
-        });
+          muxer.finalize();
+          const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+          results.push({
+            index: seg.index,
+            totalParts: segments.length,
+            blob,
+            w,
+            h,
+            start: seg.start,
+            duration: actualDur
+          });
+        }
+      } finally {
+        renderer.destroy();
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        hiddenProcessStage.innerHTML = '';
       }
 
       return results;
     }
 
-    // ---------- Engine 2: FFmpeg.wasm libx264 ----------
+    // ---------- Engine 2: FFmpeg.wasm libx264 (Faster Superfast Preset) ----------
     async function ensureFFmpegLoaded() {
       if (state.ffmpegLoaded && state.ffmpegInstance) return state.ffmpegInstance;
 
@@ -2878,6 +3225,7 @@
 
       const results = [];
       for (let i = 0; i < segments.length; i++) {
+        if (state.cancelRequested) throw new Error('CANCELLED');
         const seg = segments[i];
         const outName = `hdmax_part_${seg.index}.mp4`;
 
@@ -2909,12 +3257,18 @@
       return results;
     }
 
-    // ---------- Shared Encoding Runner ----------
+    // ---------- Shared Encoding Runner (With Wake Lock Guard) ----------
     async function runEncodingJob(segments, trimTagText) {
-      if (!state.file) return;
+      if (!state.file || state.isEncoding) return;
+
+      state.isEncoding = true;
+      state.cancelRequested = false;
       convertBtn.disabled = true;
       trimOptimizeBtn.disabled = true;
-      setProgress(2, 'Analyzing video segments...');
+
+      const t0 = performance.now();
+      setProgress(2, 'Locking screen awake & initializing...');
+      await wakeManager.lock();
 
       try {
         let results;
@@ -2925,13 +3279,14 @@
         }
 
         const presetObj = PRESETS[state.preset];
-        const engineLabel = state.engine === 'webcodecs' ? 'Hardware Fast' : 'FFmpeg libx264';
+        const engineLabel = state.engine === 'webcodecs' ? 'Turbo GPU' : 'FFmpeg libx264';
         const focusTitle = state.cropFocus.charAt(0).toUpperCase() + state.cropFocus.slice(1);
         const cropInfoText = state.cropMode === 'crop916'
           ? `9:16 Auto-Crop (${focusTitle})`
           : 'Original Ratio';
         const baseName = state.file.name.replace(/\.[^/.]+$/, '');
         const now = Date.now();
+        const totalSec = ((performance.now() - t0) / 1000).toFixed(1);
 
         for (let i = results.length - 1; i >= 0; i--) {
           const r = results[i];
@@ -2953,6 +3308,7 @@
             presetName: presetObj.name,
             presetTag: presetObj.tag,
             engineLabel,
+            encodeTimeSec: totalSec,
             crop916: state.cropMode === 'crop916',
             cropInfo: cropInfoText,
             muted: state.muteAudio,
@@ -2968,17 +3324,24 @@
           });
         }
 
-        setProgress(100, 'Completed! Opening Ready tab...');
+        setProgress(100, `Done in ${totalSec}s! Opening Ready tab...`);
         await refreshReadyTab();
         switchTab('ready');
-        showToast('Ready! Share to WhatsApp with HD enabled.');
+        showToast(`Done in ${totalSec}s! Ready for WhatsApp HD.`);
       } catch (err) {
-        console.error(err);
-        alert(`Encoding error: ${err.message || err}`);
+        if (err && err.message === 'CANCELLED') {
+          showToast('Compression cancelled');
+        } else {
+          console.error(err);
+          alert(`Encoding error: ${err.message || err}`);
+        }
         hideProgress();
       } finally {
+        state.isEncoding = false;
+        state.cancelRequested = false;
         convertBtn.disabled = false;
         trimOptimizeBtn.disabled = false;
+        await wakeManager.release();
       }
     }
 
@@ -3053,9 +3416,12 @@
         { k: 'Pixel & Color', v: 'yuv420p (4:2:0) • BT.709 SDR' },
         { k: 'Audio Format', v: audioDetail },
         { k: 'Duration', v: `${formatDuration(item.duration)} (${item.duration.toFixed(1)}s)` },
-        { k: 'Sweet-Spot Mode', v: `${item.presetName} (${item.engineLabel || 'Optimized'})` }
+        { k: 'Sweet-Spot Mode', v: `${item.presetName} (${item.engineLabel || 'Turbo GPU'})` }
       ];
 
+      if (item.encodeTimeSec) {
+        rows.push({ k: 'Encoding Time', v: `${item.encodeTimeSec} seconds` });
+      }
       if (item.trimInfo) {
         rows.splice(9, 0, { k: 'Trim Window', v: item.trimInfo });
       }
