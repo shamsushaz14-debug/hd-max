@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#3b5c26" />
+  <meta name="theme-color" content="#0a2622" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="HD MAX" />
-  <title>HD MAX — 1080×2400 Status Optimizer</title>
+  <meta name="apple-mobile-web-app-title" content="Status Studio" />
+  <title>Status Studio — HD MAX</title>
+
+  <!-- Google Font matching Screenshot "Status Studio" Header -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- PWA Manifest & App Icons -->
   <link rel="manifest" href="manifest.json" />
@@ -23,36 +28,36 @@
 
   <style>
     :root {
-      --primary: #3b5c26;
-      --primary-dark: #2a431b;
-      --primary-tint: #eef3eb;
-      --primary-border: #cddbc4;
-      --bg: #f5f7f4;
+      --primary: #0a2622;
+      --primary-dark: #061815;
+      --primary-tint: #e8f1ef;
+      --primary-border: #bdd4cf;
+      --bg: #f3f7f6;
       --surface: #ffffff;
-      --text: #151c12;
-      --text-muted: #5a6654;
-      --border: #dfe6db;
+      --text: #0b1c19;
+      --text-muted: #4d6661;
+      --border: #d5e3e0;
       --danger: #b91c1c;
-      --shadow: 0 4px 16px rgba(59, 92, 38, 0.08);
-      --tile-shadow: 0 10px 22px rgba(59, 92, 38, 0.14), 0 3px 8px rgba(0, 0, 0, 0.07);
-      --tile-shadow-active: 0 3px 8px rgba(59, 92, 38, 0.14);
+      --shadow: 0 4px 16px rgba(10, 38, 34, 0.09);
+      --tile-shadow: 0 10px 22px rgba(10, 38, 34, 0.14), 0 3px 8px rgba(0, 0, 0, 0.07);
+      --tile-shadow-active: 0 3px 8px rgba(10, 38, 34, 0.14);
       --radius: 16px;
     }
 
     body.dark {
-      --primary: #4e7a32;
-      --primary-dark: #3b5c26;
-      --primary-tint: #1b2615;
-      --primary-border: #2f4225;
-      --bg: #0e120c;
-      --surface: #171e14;
-      --text: #f3f6f1;
-      --text-muted: #9aa893;
-      --border: #283523;
+      --primary: #144d45;
+      --primary-dark: #0a2622;
+      --primary-tint: #0d2420;
+      --primary-border: #1d423b;
+      --bg: #051210;
+      --surface: #0a1f1c;
+      --text: #eef6f4;
+      --text-muted: #8fb0aa;
+      --border: #173832;
       --danger: #ef4444;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --tile-shadow: 0 10px 22px rgba(0, 0, 0, 0.6), 0 3px 8px rgba(0, 0, 0, 0.38);
-      --tile-shadow-active: 0 3px 8px rgba(0, 0, 0, 0.45);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --tile-shadow: 0 10px 22px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.4);
+      --tile-shadow-active: 0 3px 8px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -84,58 +89,84 @@
       z-index: -1;
     }
 
-    /* Top App Bar */
+    /* Top App Bar — Centered "Status Studio" Header Matching Screenshot */
     .top-bar-wrap {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: #3b5c26;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+      background: #0a2622;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
     }
 
     .app-header {
       max-width: 520px;
       margin: 0 auto;
       color: #ffffff;
-      padding: 11px 16px;
-      display: flex;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 46px 1fr 46px;
       align-items: center;
-      justify-content: space-between;
       position: relative;
+      min-height: 66px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      justify-content: flex-start;
+    }
+
+    .header-center {
+      text-align: center;
       min-width: 0;
+      padding: 0 6px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .back-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.26); }
+    .back-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.24); }
 
+    /* Floating Translucent Shadow + Soft Blink Animation for Header Icon */
     .brand-icon-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-      background: linear-gradient(135deg, #15d664, #0b6b43);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 38, 34, 0.72);
       display: grid;
       place-items: center;
+      animation: iconFloatBlink 2.4s ease-in-out infinite;
+      will-change: transform, box-shadow, opacity;
+    }
+
+    @keyframes iconFloatBlink {
+      0%, 100% {
+        transform: translateY(-1.5px) scale(1);
+        opacity: 1;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), 0 0 12px rgba(34, 230, 156, 0.38);
+      }
+      50% {
+        transform: translateY(-3.5px) scale(1.03);
+        opacity: 0.72;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 230, 156, 0.65);
+      }
     }
 
     .brand-icon-wrap img,
@@ -147,46 +178,23 @@
     }
 
     .header-title {
-      font-size: 18px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.1;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .header-sub { font-size: 11px; opacity: 0.88; display: block; margin-top: 1px; }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .header-install-pill {
-      background: #ffffff;
-      color: #3b5c26;
-      border: none;
-      border-radius: 99px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    .header-install-pill:active { transform: scale(0.95); }
-
     .menu-btn {
       background: transparent;
       border: none;
       color: #ffffff;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: grid;
       place-items: center;
@@ -197,13 +205,13 @@
 
     .menu-dropdown {
       position: absolute;
-      top: 56px;
+      top: 58px;
       right: 14px;
       width: 205px;
       background: var(--surface);
       border: 1px solid var(--primary-border);
       border-radius: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
       overflow: hidden;
       z-index: 80;
     }
@@ -249,49 +257,35 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== THUMB-ZONE 4-TILE HOME DASHBOARD ==================== */
+    /* ==================== THUMB-ZONE HOME DASHBOARD WITH EXACT HERO BANNER ==================== */
     #panelHome {
       min-height: calc(100dvh - 108px);
       justify-content: flex-end;
-      padding-bottom: 9vh;
+      padding-bottom: 5vh;
     }
 
     .home-top-area {
       margin-bottom: auto;
-      padding-top: 5vh;
+      padding-top: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-    }
-
-    .home-hero-icon {
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(11, 107, 67, 0.28);
-    }
-
-    .home-hero-icon img,
-    .home-hero-icon svg {
+      gap: 12px;
       width: 100%;
-      height: 100%;
-      display: block;
     }
 
-    .home-hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-tint);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 13px;
-      border-radius: 99px;
-      letter-spacing: 0.3px;
+    .hero-banner-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(10, 38, 34, 0.24);
+      background: #0a2622;
+    }
+
+    .hero-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .install-banner-card {
@@ -308,14 +302,10 @@
       box-shadow: var(--shadow);
     }
 
-    .install-banner-card span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .install-banner-card span { font-size: 12px; font-weight: 700; color: var(--text); }
 
     .install-banner-card button {
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       border: none;
       border-radius: 9px;
@@ -329,14 +319,15 @@
     .thumb-zone-wrap {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       width: 100%;
+      margin-top: 16px;
     }
 
     .dash-heading {
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text-muted);
       letter-spacing: 0.4px;
@@ -346,7 +337,7 @@
     .dash-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 13px;
       max-width: 360px;
       width: 100%;
     }
@@ -355,18 +346,26 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 10px;
+      padding: 15px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
       cursor: pointer;
       box-shadow: var(--tile-shadow);
       transform: translateY(-2px);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease, background 0.2s ease;
       text-align: center;
-      min-height: 104px;
+      min-height: 98px;
+    }
+
+    .dash-tile.full-span {
+      grid-column: span 2;
+      flex-direction: row;
+      min-height: 68px;
+      padding: 12px 16px;
+      gap: 12px;
     }
 
     .dash-tile:active {
@@ -384,6 +383,7 @@
       color: var(--primary);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .dash-tile-label {
@@ -430,14 +430,14 @@
     .plus-btn-circle {
       width: 56px;
       height: 56px;
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       border: none;
       border-radius: 50%;
       display: grid;
       place-items: center;
       margin-bottom: 10px;
-      box-shadow: 0 6px 14px rgba(59, 92, 38, 0.3);
+      box-shadow: 0 6px 14px rgba(10, 38, 34, 0.32);
       cursor: pointer;
     }
 
@@ -466,7 +466,7 @@
     .selected-file-info span { font-size: 11.5px; color: var(--text-muted); }
 
     .btn-plus-sm {
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       border: none;
       border-radius: 9px;
@@ -496,9 +496,9 @@
     .preset-item.featured { border-color: var(--primary-border); }
 
     .preset-item.active {
-      border-color: #3b5c26;
+      border-color: #0a2622;
       background: var(--primary-tint);
-      box-shadow: 0 3px 10px rgba(59, 92, 38, 0.12);
+      box-shadow: 0 3px 10px rgba(10, 38, 34, 0.12);
     }
 
     .radio-dot {
@@ -517,7 +517,7 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #3b5c26;
+      background: #0a2622;
     }
 
     .preset-info h3 {
@@ -531,7 +531,7 @@
 
     .badge {
       font-size: 9px;
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       padding: 2px 6px;
       border-radius: 5px;
@@ -585,15 +585,15 @@
     }
 
     .seg-btn.active {
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(59, 92, 38, 0.25);
+      box-shadow: 0 2px 6px rgba(10, 38, 34, 0.28);
     }
 
     .auto-pill {
       font-size: 8.5px;
       background: #ffffff;
-      color: #3b5c26;
+      color: #0a2622;
       padding: 1px 4px;
       border-radius: 4px;
       font-weight: 900;
@@ -634,7 +634,7 @@
 
     .btn-primary {
       width: 100%;
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       border: none;
       border-radius: 14px;
@@ -646,13 +646,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(59, 92, 38, 0.3);
+      box-shadow: 0 4px 14px rgba(10, 38, 34, 0.32);
     }
 
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
     .btn-primary:not(:disabled):active { transform: scale(0.98); background: var(--primary-dark); }
 
-    /* Shared Progress Card with Live % & Remaining Time (ETA) */
+    /* Shared Progress Card */
     .progress-wrap {
       display: none;
       flex-direction: column;
@@ -717,7 +717,7 @@
       border: 1px solid var(--primary-border);
     }
 
-    .progress-fill { height: 100%; width: 0%; background: #3b5c26; transition: width 0.15s linear; }
+    .progress-fill { height: 100%; width: 0%; background: #0a2622; transition: width 0.15s linear; }
 
     .progress-status {
       display: flex;
@@ -744,7 +744,7 @@
       top: 10px;
       left: 10px;
       z-index: 10;
-      background: rgba(59, 92, 38, 0.92);
+      background: rgba(10, 38, 34, 0.92);
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
@@ -763,7 +763,7 @@
       margin: 12px 0 14px;
     }
 
-    .timeline-active { position: absolute; top: 0; bottom: 0; background: #3b5c26; border-radius: 99px; }
+    .timeline-active { position: absolute; top: 0; bottom: 0; background: #0a2622; border-radius: 99px; }
 
     .trim-slider-group { display: flex; flex-direction: column; gap: 12px; }
     .slider-row { display: flex; flex-direction: column; gap: 5px; }
@@ -791,10 +791,10 @@
       flex-shrink: 0;
     }
 
-    input[type="range"].trim-range { flex: 1; accent-color: #3b5c26; height: 6px; cursor: pointer; }
+    input[type="range"].trim-range { flex: 1; accent-color: #0a2622; height: 6px; cursor: pointer; }
     .trim-action-row { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
 
-    /* ==================== READY VIDEO SCREEN ==================== */
+    /* ==================== READY VIDEO & STATUS SAVER ==================== */
     .ready-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
     .btn-clear-all {
@@ -834,7 +834,7 @@
     }
 
     .video-stage { position: relative; background: #000000; }
-    .out-video { width: 100%; max-height: 380px; background: #000000; display: block; }
+    .out-video, .out-img { width: 100%; max-height: 380px; background: #000000; display: block; object-fit: contain; }
 
     .info-round-btn {
       position: absolute;
@@ -844,7 +844,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(59, 92, 38, 0.92);
+      background: rgba(10, 38, 34, 0.92);
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.85);
       display: grid;
@@ -854,7 +854,7 @@
 
     .top-badges-left { position: absolute; top: 10px; left: 10px; z-index: 12; display: flex; gap: 6px; }
     .pill-top {
-      background: rgba(59, 92, 38, 0.94);
+      background: rgba(10, 38, 34, 0.94);
       color: #ffffff;
       font-size: 10.5px;
       font-weight: 800;
@@ -881,10 +881,11 @@
     }
 
     .out-actions { display: grid; grid-template-columns: 1.25fr 1.1fr auto; gap: 8px; }
+    .out-actions.two-col { grid-template-columns: 1fr 1fr; }
 
     .btn-fill-sm {
       border: none;
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       padding: 10px;
       border-radius: 10px;
@@ -898,7 +899,7 @@
     }
 
     .btn-save {
-      border: 1.5px solid #3b5c26;
+      border: 1.5px solid #0a2622;
       background: var(--primary-tint);
       color: var(--primary);
       padding: 10px;
@@ -928,7 +929,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 15, 8, 0.65);
+      background: rgba(5, 18, 16, 0.68);
       backdrop-filter: blur(3px);
       z-index: 90;
       display: flex;
@@ -948,7 +949,7 @@
     }
 
     .modal-head {
-      background: #3b5c26;
+      background: #0a2622;
       color: #ffffff;
       padding: 13px 16px;
       display: flex;
@@ -994,8 +995,8 @@
     details.cmd-box summary { cursor: pointer; font-weight: 700; color: var(--primary); }
     pre.ffmpeg-cmd {
       margin-top: 8px;
-      background: #141a12;
-      color: #a9e384;
+      background: #051412;
+      color: #79e6c7;
       padding: 10px;
       border-radius: 10px;
       overflow-x: auto;
@@ -1009,13 +1010,13 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
-      background: #1f3313;
+      background: #0a2622;
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
       z-index: 100;
       opacity: 0;
       transition: transform 0.25s, opacity 0.25s;
@@ -1031,8 +1032,9 @@
   <div id="hiddenProcessStage" aria-hidden="true"></div>
   <div id="wakeFallbackWrap" aria-hidden="true"></div>
   <input type="file" id="videoInput" accept="video/*" class="hidden" />
+  <input type="file" id="statusFilesInput" accept="image/*,video/*" multiple class="hidden" />
 
-  <!-- Top App Bar -->
+  <!-- Top App Bar (Centered "Status Studio" Orbitron Font + Floating Blinking Icon) -->
   <div class="top-bar-wrap">
     <header class="app-header">
       <div class="header-left">
@@ -1043,19 +1045,16 @@
           </svg>
         </button>
 
-        <!-- New HD MAX App Icon -->
         <div class="brand-icon-wrap" id="brandBadge">
-          <img src="icon-512.png" alt="HD MAX" onerror="this.replaceWith(createInlineBrandIcon())" />
-        </div>
-
-        <div style="min-width:0;">
-          <h1 class="header-title" id="headerTitle">HD MAX</h1>
-          <span class="header-sub" id="headerSub">1080×2400 Ultra Status Engine</span>
+          <img src="icon-512.png" alt="Status Studio" onerror="this.replaceWith(createInlineBrandIcon())" />
         </div>
       </div>
 
+      <div class="header-center">
+        <h1 class="header-title" id="headerTitle">Status Studio</h1>
+      </div>
+
       <div class="header-right">
-        <button type="button" class="header-install-pill hidden" id="headerInstallBtn">⬇ Install</button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="12" cy="5" r="2"></circle>
@@ -1072,7 +1071,7 @@
         </button>
         <button type="button" class="menu-item" id="installBtn">
           <span>⬇</span>
-          <span>Install HD MAX App</span>
+          <span>Install Status Studio</span>
         </button>
       </div>
     </header>
@@ -1080,18 +1079,17 @@
 
   <main class="container">
 
-    <!-- ==================== VIEW 0: HOME DASHBOARD (THUMB-ZONE 4 FLOATING TILES) ==================== -->
+    <!-- ==================== VIEW 0: HOME DASHBOARD ==================== -->
     <div id="panelHome" class="view-panel">
       <div class="home-top-area">
-        <div class="home-hero-icon">
-          <img src="icon-512.png" alt="HD MAX Icon" onerror="this.replaceWith(createInlineBrandIcon())" />
+        <!-- Exact User Hero Banner (Upload as hero-banner.jpg) -->
+        <div class="hero-banner-wrap">
+          <img src="hero-banner.jpg" alt="HD MAX — HD status uploader" class="hero-banner-img" />
         </div>
 
-        <span class="home-hero-pill">⚡ 1080×2400 • 10M Vivid Engine Ready</span>
-
-        <!-- Direct Chrome Install Banner (Auto-appears when installable) -->
+        <!-- Direct Chrome Install Banner -->
         <div class="install-banner-card hidden" id="installBannerCard">
-          <span>📲 Install HD MAX directly on your phone</span>
+          <span>📲 Install Status Studio on your phone</span>
           <button type="button" id="bannerInstallBtn">Install App</button>
         </div>
       </div>
@@ -1141,6 +1139,17 @@
               </svg>
             </div>
             <span class="dash-tile-label" id="readyTileLabel">Ready Video (0)</span>
+          </button>
+
+          <button type="button" class="dash-tile full-span" id="tileStatusSaver">
+            <div class="dash-tile-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <span class="dash-tile-label">Status Saver</span>
           </button>
         </div>
       </div>
@@ -1332,7 +1341,7 @@
       </button>
     </div>
 
-    <!-- ==================== SHARED PROGRESS CARD (LIVE % + REMAINING TIME + WAKE LOCK) ==================== -->
+    <!-- ==================== SHARED PROGRESS CARD ==================== -->
     <section class="card progress-wrap" id="sharedProgressCard">
       <div class="progress-top-meta">
         <span class="awake-pill" data-wakestatus>🔆 Screen Timeout Blocked</span>
@@ -1375,6 +1384,37 @@
       <div class="output-list" id="outputList"></div>
     </div>
 
+    <!-- ==================== TOOL 5: STATUS SAVER (SAVE & SHARE) ==================== -->
+    <div id="panelStatusSaver" class="view-panel hidden">
+      <section class="card">
+        <div class="section-title">
+          <span>Status Saver</span>
+          <span>Photos & Videos</span>
+        </div>
+
+        <div class="upload-box" id="statusPickerTrigger">
+          <button type="button" class="plus-btn-circle" aria-label="Select Status Files">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+          <h2>Select Status Files</h2>
+          <p>Pick viewed statuses from WhatsApp Media / .Statuses folder to Save or Share</p>
+        </div>
+      </section>
+
+      <div class="ready-header-bar hidden" id="statusListHeader">
+        <span id="statusCountLabel" style="font-size:12.5px; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px;">
+          Loaded Statuses (0)
+        </span>
+        <button class="btn-clear-all" id="clearStatusListBtn">Clear List</button>
+      </div>
+
+      <div class="output-list" id="statusOutputList"></div>
+    </div>
+
   </main>
 
   <!-- Video Complete Details Modal -->
@@ -1397,37 +1437,30 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ---------- Exact Inline SVG Fallback Matching Your New HD MAX Icon ----------
+    // ---------- Inline SVG Fallback Matching Your Play-Sparkle Icon ----------
     function createInlineBrandIcon() {
       const wrap = document.createElement('div');
       wrap.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
         <defs>
-          <linearGradient id="hdmaxBg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#15d664"/>
-            <stop offset="100%" stop-color="#0b6b43"/>
+          <linearGradient id="playG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22e69c"/>
+            <stop offset="100%" stop-color="#1ecbe1"/>
           </linearGradient>
         </defs>
-        <rect width="512" height="512" rx="116" fill="url(#hdmaxBg)"/>
-        <circle cx="256" cy="256" r="196" fill="none" stroke="#ffffff" stroke-width="22" stroke-dasharray="272 36" stroke-dashoffset="-18"/>
-        <text x="256" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="162" fill="#ffffff" letter-spacing="-4">HD</text>
-        <rect x="158" y="318" width="196" height="66" rx="33" fill="#ffd026"/>
-        <text x="256" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="44" fill="#0e3b2c" letter-spacing="10">MAX</text>
+        <rect width="512" height="512" fill="#0a2622"/>
+        <circle cx="256" cy="256" r="154" fill="none" stroke="#e9f2f0" stroke-width="10" stroke-dasharray="580 390" stroke-linecap="round"/>
+        <circle cx="256" cy="256" r="134" fill="none" stroke="#18d48b" stroke-width="10" stroke-dasharray="480 360" stroke-dashoffset="160" stroke-linecap="round"/>
+        <circle cx="256" cy="256" r="88" fill="none" stroke="#22c8d8" stroke-width="16" stroke-dasharray="150 40" stroke-linecap="round"/>
+        <polygon points="228,208 308,256 228,304" fill="url(#playG)"/>
+        <path d="M332 178 L340 202 L364 210 L340 218 L332 242 L324 218 L300 210 L324 202 Z" fill="#ffffff"/>
       </svg>`;
       return wrap.firstElementChild;
     }
 
     // ---------- Dual-Layer Mandatory Screen Wake Lock ----------
     const wakeManager = {
-      sentinel: null,
-      active: false,
-      recheckTimer: null,
-      fallbackVideo: null,
-      fallbackStream: null,
-
-      updateBadges(text) {
-        document.querySelectorAll('[data-wakestatus]').forEach(el => { el.textContent = text; });
-      },
-
+      sentinel: null, active: false, recheckTimer: null, fallbackVideo: null, fallbackStream: null,
+      updateBadges(text) { document.querySelectorAll('[data-wakestatus]').forEach(el => { el.textContent = text; }); },
       startFallbackKeepAwake() {
         try {
           const wrap = document.getElementById('wakeFallbackWrap');
@@ -1435,8 +1468,7 @@
           const canvas = document.createElement('canvas');
           canvas.width = 4; canvas.height = 4;
           const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#000';
-          ctx.fillRect(0, 0, 4, 4);
+          ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 4, 4);
           if (typeof canvas.captureStream === 'function') {
             this.fallbackStream = canvas.captureStream(1);
             const v = document.createElement('video');
@@ -1448,7 +1480,6 @@
           }
         } catch (_) {}
       },
-
       stopFallbackKeepAwake() {
         try {
           if (this.fallbackVideo) { this.fallbackVideo.pause(); this.fallbackVideo.srcObject = null; this.fallbackVideo = null; }
@@ -1457,7 +1488,6 @@
           if (wrap) wrap.innerHTML = '';
         } catch (_) {}
       },
-
       async acquireNative() {
         if (!('wakeLock' in navigator)) return false;
         try {
@@ -1470,7 +1500,6 @@
           return true;
         } catch (_) { return false; }
       },
-
       async lock() {
         this.active = true;
         this.startFallbackKeepAwake();
@@ -1481,11 +1510,9 @@
           if (this.active && !this.sentinel && document.visibilityState === 'visible') this.acquireNative();
         }, 5000);
       },
-
       async release() {
         this.active = false;
-        clearInterval(this.recheckTimer);
-        this.recheckTimer = null;
+        clearInterval(this.recheckTimer); this.recheckTimer = null;
         this.stopFallbackKeepAwake();
         if (this.sentinel) { try { await this.sentinel.release(); } catch (_) {} this.sentinel = null; }
         this.updateBadges('✓ Completed');
@@ -1563,6 +1590,8 @@
       ffmpegInstance: null,
       ffmpegLoaded: false,
       activeBlobUrls: [],
+      statusBlobUrls: [],
+      statusFiles: [],
       selectedDetailItem: null
     };
 
@@ -1571,10 +1600,8 @@
     const backHomeBtn = document.getElementById('backHomeBtn');
     const brandBadge = document.getElementById('brandBadge');
     const headerTitle = document.getElementById('headerTitle');
-    const headerSub = document.getElementById('headerSub');
     const menuBtn = document.getElementById('menuBtn');
     const menuDropdown = document.getElementById('menuDropdown');
-    const headerInstallBtn = document.getElementById('headerInstallBtn');
     const installBannerCard = document.getElementById('installBannerCard');
     const bannerInstallBtn = document.getElementById('bannerInstallBtn');
 
@@ -1583,7 +1610,8 @@
       compress: document.getElementById('panelCompress'),
       trim: document.getElementById('panelTrim'),
       split: document.getElementById('panelSplit'),
-      ready: document.getElementById('panelReady')
+      ready: document.getElementById('panelReady'),
+      statusSaver: document.getElementById('panelStatusSaver')
     };
 
     const sharedPickerCard = document.getElementById('sharedPickerCard');
@@ -1596,6 +1624,7 @@
 
     const readyTileLabel = document.getElementById('readyTileLabel');
     const videoInput = document.getElementById('videoInput');
+    const statusFilesInput = document.getElementById('statusFilesInput');
     const uploadTrigger = document.getElementById('uploadTrigger');
     const selectedBar = document.getElementById('selectedBar');
     const changeVideoBtn = document.getElementById('changeVideoBtn');
@@ -1617,6 +1646,9 @@
     const outputList = document.getElementById('outputList');
     const emptyReadyState = document.getElementById('emptyReadyState');
     const clearAllBtn = document.getElementById('clearAllBtn');
+    const statusOutputList = document.getElementById('statusOutputList');
+    const statusListHeader = document.getElementById('statusListHeader');
+    const statusCountLabel = document.getElementById('statusCountLabel');
     const detailsModal = document.getElementById('detailsModal');
     const detailRowsContainer = document.getElementById('detailRowsContainer');
 
@@ -1626,15 +1658,13 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      headerInstallBtn.classList.remove('hidden');
       installBannerCard.classList.remove('hidden');
     });
 
     window.addEventListener('appinstalled', () => {
       deferredPrompt = null;
-      headerInstallBtn.classList.add('hidden');
       installBannerCard.classList.add('hidden');
-      showToast('HD MAX installed on your phone!');
+      showToast('Status Studio installed on your phone!');
     });
 
     async function triggerChromeInstall() {
@@ -1643,7 +1673,6 @@
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         if (choice.outcome === 'accepted') {
-          headerInstallBtn.classList.add('hidden');
           installBannerCard.classList.add('hidden');
         }
         deferredPrompt = null;
@@ -1652,17 +1681,17 @@
       }
     }
 
-    headerInstallBtn.addEventListener('click', triggerChromeInstall);
     bannerInstallBtn.addEventListener('click', triggerChromeInstall);
     document.getElementById('installBtn').addEventListener('click', triggerChromeInstall);
 
     // ---------- View Navigation ----------
     const VIEW_META = {
-      home: { title: 'HD MAX', sub: '1080×2400 Ultra Status Engine', picker: false },
-      compress: { title: 'Compress', sub: '1080×2400 Vivid & HD Presets', picker: true, pTitle: 'Select Video to Compress' },
-      trim: { title: 'Trim Video', sub: 'Cut Exact Clip (Max 90s)', picker: true, pTitle: 'Select Video to Trim' },
-      split: { title: 'Split Video', sub: 'Auto Split into Status Parts', picker: true, pTitle: 'Select Video to Split' },
-      ready: { title: 'Ready Video', sub: 'Watch, Save & Share', picker: false }
+      home: { title: 'Status Studio', picker: false },
+      compress: { title: 'Compress', picker: true, pTitle: 'Select Video to Compress' },
+      trim: { title: 'Trim Video', picker: true, pTitle: 'Select Video to Trim' },
+      split: { title: 'Split Video', picker: true, pTitle: 'Select Video to Split' },
+      ready: { title: 'Ready Video', picker: false },
+      statusSaver: { title: 'Status Saver', picker: false }
     };
 
     function showView(viewName) {
@@ -1678,7 +1707,6 @@
       backHomeBtn.classList.toggle('hidden', isHome);
       brandBadge.classList.toggle('hidden', !isHome);
       headerTitle.textContent = meta.title;
-      headerSub.textContent = meta.sub;
 
       sharedPickerCard.classList.toggle('hidden', !meta.picker);
       if (meta.picker) document.getElementById('pickerTitle').textContent = meta.pTitle;
@@ -1696,6 +1724,7 @@
     document.getElementById('tileTrim').addEventListener('click', () => showView('trim'));
     document.getElementById('tileSplit').addEventListener('click', () => showView('split'));
     document.getElementById('tileReady').addEventListener('click', () => showView('ready'));
+    document.getElementById('tileStatusSaver').addEventListener('click', () => showView('statusSaver'));
 
     menuBtn.addEventListener('click', (e) => { e.stopPropagation(); menuDropdown.classList.toggle('hidden'); });
     document.addEventListener('click', (e) => {
@@ -1715,6 +1744,95 @@
       t.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ---------- Status Saver Logic (Save & Share) ----------
+    document.getElementById('statusPickerTrigger').addEventListener('click', () => statusFilesInput.click());
+
+    statusFilesInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      state.statusFiles = files;
+      renderStatusSaverList();
+      showToast(`${files.length} status file(s) loaded`);
+    });
+
+    document.getElementById('clearStatusListBtn').addEventListener('click', () => {
+      state.statusFiles = [];
+      statusFilesInput.value = '';
+      renderStatusSaverList();
+      showToast('Status list cleared');
+    });
+
+    function renderStatusSaverList() {
+      state.statusBlobUrls.forEach(u => URL.revokeObjectURL(u));
+      state.statusBlobUrls = [];
+      statusOutputList.innerHTML = '';
+
+      if (state.statusFiles.length === 0) {
+        statusListHeader.classList.add('hidden');
+        return;
+      }
+
+      statusListHeader.classList.remove('hidden');
+      statusCountLabel.textContent = `Loaded Statuses (${state.statusFiles.length})`;
+
+      state.statusFiles.forEach((file) => {
+        const url = URL.createObjectURL(file);
+        state.statusBlobUrls.push(url);
+        const isVideo = file.type.startsWith('video/');
+        const mb = (file.size / (1024 * 1024)).toFixed(2);
+        const saveName = `HDMAX_Status_${file.name}`;
+
+        const card = document.createElement('div');
+        card.className = 'out-card';
+        card.innerHTML = `
+          <div class="video-stage">
+            <div class="top-badges-left"><span class="pill-top">${isVideo ? 'VIDEO' : 'PHOTO'}</span></div>
+            ${isVideo
+              ? `<video class="out-video" src="${url}" controls playsinline preload="metadata"></video>`
+              : `<img class="out-img" src="${url}" alt="${file.name}" />`
+            }
+          </div>
+          <div class="out-body">
+            <div class="out-header">
+              <div class="out-title-wrap">
+                <span class="out-title">${file.name}</span>
+                <span class="out-sub">${isVideo ? 'WhatsApp Video Status' : 'WhatsApp Image Status'}</span>
+              </div>
+              <span class="out-specs">${mb} MB</span>
+            </div>
+            <div class="out-actions two-col">
+              <button class="btn-save" data-action="save-status">⬇ Save</button>
+              <button class="btn-fill-sm" data-action="share-status">📲 Share</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('[data-action="save-status"]').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = saveName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Saved: ${saveName}`);
+        });
+
+        card.querySelector('[data-action="share-status"]').addEventListener('click', async () => {
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: file.name });
+            } catch (err) {
+              if (err.name !== 'AbortError') showToast('Share cancelled');
+            }
+          } else {
+            showToast('Tap "Save" and share from your Gallery');
+          }
+        });
+
+        statusOutputList.appendChild(card);
+      });
     }
 
     // ---------- IndexedDB ----------
@@ -1832,37 +1950,16 @@
       if (p.exactCrop) {
         args.push(
           '-vf', p.vfExact,
-          '-c:v', 'libx264',
-          '-preset', p.x264Preset,
-          '-profile:v', 'high',
-          '-level', p.level,
-          '-pix_fmt', 'yuv420p',
-          '-r', '30',
-          '-b:v', '10M',
-          '-maxrate', '10M',
-          '-bufsize', '20M',
-          '-movflags', '+faststart',
-          '-c:a', 'aac',
-          '-b:a', '128k',
-          '-fs', p.maxFileSizeArg,
-          outputName
+          '-c:v', 'libx264', '-preset', p.x264Preset, '-profile:v', 'high', '-level', p.level,
+          '-pix_fmt', 'yuv420p', '-r', '30', '-b:v', '10M', '-maxrate', '10M', '-bufsize', '20M',
+          '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '128k', '-fs', p.maxFileSizeArg, outputName
         );
       } else {
         args.push(
           '-vf', `scale=${w}:${h}:flags=bilinear${p.vfExtra || ''}`,
-          '-c:v', 'libx264',
-          '-preset', p.x264Preset,
-          '-profile:v', 'high',
-          '-level', p.level,
-          '-pix_fmt', 'yuv420p',
-          '-r', '30',
-          '-b:v', `${p.bitrateKbps}k`,
-          '-maxrate', `${p.maxrateKbps}k`,
-          '-bufsize', `${p.bufsizeKbps}k`,
-          '-movflags', '+faststart',
-          '-c:a', 'aac',
-          '-b:a', '128k',
-          outputName
+          '-c:v', 'libx264', '-preset', p.x264Preset, '-profile:v', 'high', '-level', p.level,
+          '-pix_fmt', 'yuv420p', '-r', '30', '-b:v', `${p.bitrateKbps}k`, '-maxrate', `${p.maxrateKbps}k`, '-bufsize', `${p.bufsizeKbps}k`,
+          '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '128k', outputName
         );
       }
       return args;
@@ -2644,7 +2741,6 @@
     updateAllToolUI();
     refreshReadyTab();
 
-    // Register Service Worker for Chrome Direct Install
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
