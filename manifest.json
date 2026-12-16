@@ -1,26 +1,18 @@
 {
-  "id": "./index.html",
-  "name": "HD MAX — WhatsApp Status Optimizer",
+  "name": "HD MAX — Status Video Optimizer",
   "short_name": "HD MAX",
-  "description": "Convert high-resolution Android videos to WhatsApp-safe 720p 30fps H.264 MP4.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#3b5c26",
-  "theme_color": "#3b5c26",
   "orientation": "portrait",
+  "background_color": "#f5f7f4",
+  "theme_color": "#3b5c26",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%233b5c26'/%3E%3Crect x='22' y='22' width='468' height='468' rx='94' fill='none' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='8'/%3E%3Ctext x='256' y='252' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='154' fill='%23FFFFFF' letter-spacing='-4'%3EHD%3C/text%3E%3Crect x='126' y='282' width='260' height='68' rx='16' fill='%23FFFFFF'/%3E%3Ctext x='256' y='331' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='46' fill='%233b5c26' letter-spacing='6'%3EMAX%3C/text%3E%3C/svg%3E",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%233b5c26'/%3E%3Ctext x='256' y='246' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='124' fill='%23FFFFFF' letter-spacing='-3'%3EHD%3C/text%3E%3Crect x='152' y='272' width='208' height='54' rx='14' fill='%23FFFFFF'/%3E%3Ctext x='256' y='311' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='36' fill='%233b5c26' letter-spacing='5'%3EMAX%3C/text%3E%3C/svg%3E",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
