@@ -1,18 +1,25 @@
 {
-  "name": "HD MAX — Status Video Optimizer",
-  "short_name": "HD MAX",
+  "name": "Status Studio — HD MAX",
+  "short_name": "Status Studio",
+  "description": "1080x2400 Ultra Status Optimizer, Trimmer, Splitter & Status Saver",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f7f4",
-  "theme_color": "#3b5c26",
+  "background_color": "#0a2622",
+  "theme_color": "#0a2622",
   "icons": [
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
